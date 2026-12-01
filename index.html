@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bakery Royale</title>
+<title>Arbeitszeitbetrug Royal</title>
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Bakery Royale">
+<meta name="apple-mobile-web-app-title" content="Arbeitszeitbetrug Royal">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -197,6 +197,14 @@ input[type=text],textarea{color:#fff;text-shadow:0 0 6px rgba(255,255,255,.5)}
 .item.jackpot .pr{color:#fff3c4;text-shadow:0 0 8px #ffd25a,0 0 22px #ffb82e}
 .item.jackpot .note{color:#ffe9a0;text-shadow:0 0 8px rgba(255,210,90,.8)}
 @media (prefers-reduced-motion:reduce){.thumb,.thumb-badge,.item.jackpot,.item.jackpot .thumb,.jp span{animation:none}}
+
+/* Kopfkasten: hellweiß leuchtend */
+.marquee{border:6px dotted #fff;box-shadow:0 0 10px #fff,0 0 26px rgba(255,255,255,.85),0 0 60px rgba(255,255,255,.5),inset 0 0 18px rgba(255,255,255,.4);animation:boxglow 2.6s ease-in-out infinite}
+@keyframes boxglow{0%,100%{box-shadow:0 0 10px #fff,0 0 26px rgba(255,255,255,.8),0 0 56px rgba(255,255,255,.45),inset 0 0 16px rgba(255,255,255,.35)}50%{box-shadow:0 0 14px #fff,0 0 36px #fff,0 0 80px rgba(255,255,255,.7),inset 0 0 26px rgba(255,255,255,.55)}}
+.marquee h1{font-size:clamp(15px,4.7vw,50px);color:#fff;text-shadow:0 0 6px #fff,0 0 14px #fff,0 0 30px rgba(255,255,255,.9),0 0 58px rgba(255,255,255,.6)}
+.marquee .tag{color:#fff;text-shadow:0 0 6px #fff,0 0 16px rgba(255,255,255,.7)}
+.marquee .crown-top{color:#fff;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 16px rgba(255,255,255,.9))}
+@media (prefers-reduced-motion:reduce){.marquee{animation:none}}
 </style>
 </head>
 <body>
@@ -204,7 +212,7 @@ input[type=text],textarea{color:#fff;text-shadow:0 0 6px rgba(255,255,255,.5)}
 <header>
 <div class="marquee">
 <svg class="crown crown-top" viewBox="0 0 64 44" aria-hidden="true"><path d="M4 10l14 12L32 2l14 20L60 10l-6 28H10z"/><rect x="10" y="40" width="44" height="4" rx="2"/><circle cx="4" cy="10" r="4"/><circle cx="32" cy="3" r="4"/><circle cx="60" cy="10" r="4"/></svg>
-<h1 class="gold">Bakery Royale</h1>
+<h1 class="gold">Arbeitszeitbetrug Royal</h1>
 <div class="tag">Gute Backwaren. Noch bessere Tage.</div>
 </div>
 <div class="sides">
@@ -296,7 +304,7 @@ return { ware, pfand, clown, base: ware + pfand, total: ware + pfand + clown };
 function orderText() {
 const s = sums();
 const lines = ITEMS.filter(i => (draft.q[i.id] || 0) > 0).map(i => "🃏 " + draft.q[i.id] + "× " + i.n);
-return "🎰 BAKERY ROYALE 🎰\n"
+return "🎰 ARBEITSZEITBETRUG ROYAL 🎰\n"
 + "🧾 Bon-Nr. " + draft.no + "\n"
 + "👑 Spieler: " + (draft.name.trim() || "Ohne Name") + "\n\n"
 + "🎲 Einsatz:\n" + lines.join("\n") + "\n\n"
@@ -411,7 +419,7 @@ const stamp = new Date().toLocaleString("de-DE", { dateStyle: "short", timeStyle
 h += '<div class="card" style="margin-top:20px">'
 + (last.length ? '<button type="button" class="btn alt again" id="again">🔁 Wie letztes Mal</button>' : '')
 + '<div class="receipt">'
-+ '<div class="rh">BAKERY ROYALE</div><div class="rs">★ KASSENBON ★</div>'
++ '<div class="rh">ARBEITSZEITBETRUG ROYAL</div><div class="rs">★ KASSENBON ★</div>'
 + '<div class="rm"><span>' + esc(stamp) + '</span><span>Bon-Nr. ' + draft.no + '</span></div>'
 + '<div class="dash"></div>' + rows + '<div class="dash"></div>'
 + '<div class="rl"><span>Ware</span><span>' + eur(s.ware) + '</span></div>'
