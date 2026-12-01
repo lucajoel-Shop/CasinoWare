@@ -138,6 +138,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 @keyframes winglow{from{border-color:#262626}to{border-color:#e4e4e4}}
 .btn.spin{font-family:var(--disp);letter-spacing:1px;text-transform:uppercase}
 .slotm.lose .slot{opacity:.9}
+.slotm.clown .slot{border-color:#fff;animation:wobble .35s ease-in-out 4}
+@keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
 @media (prefers-reduced-motion:reduce){.spinning .reel,.spinning .lever::after,.spinning .lever::before,.slotm.win .slot,.reel.stop{animation:none}}
 
 /* Leuchtschrift: hellere Texte mit zartem Glühen */
@@ -246,7 +248,7 @@ const LAST_KEY = "bakeryroyale-last";
 function loadLast() { try { return JSON.parse(localStorage.getItem(LAST_KEY) || "{}"); } catch (e) { return {}; } }
 function saveLast(q) { try { localStorage.setItem(LAST_KEY, JSON.stringify(q)); } catch (e) {} }
 const newNo = () => String(1000 + Math.floor(Math.random() * 9000));
-let draft = { name: loadName(), q: {}, fav: {}, note: "", no: newNo() }, status = { t: "", c: "" };
+let draft = { name: loadName(), q: {}, fav: {}, note: "", no: newNo(), clowns: 0 }, status = { t: "", c: "" };
 
 function sums() {
 let ware = 0, pfand = 0;
@@ -255,7 +257,8 @@ const q = draft.q[i.id] || 0;
 ware += q * i.p;
 if (i.d) pfand += q * PFAND * i.d;
 });
-return { ware, pfand, total: ware + pfand };
+const clown = (draft.clowns || 0) * 100;
+return { ware, pfand, clown, base: ware + pfand, total: ware + pfand + clown };
 }
 
 function orderText() {
@@ -265,6 +268,7 @@ return "🎰 BAKERY ROYALE 🎰\n"
 + "🧾 Bon-Nr. " + draft.no + "\n"
 + "👑 Spieler: " + (draft.name.trim() || "Ohne Name") + "\n\n"
 + "🎲 Einsatz:\n" + lines.join("\n") + "\n\n"
++ (s.clown ? "🤡 Clown-Aufschlag: " + eur(s.clown) + " (Pech gehabt)\n" : "")
 + "💰 Gesamteinsatz: " + eur(s.total) + " (inkl. Pfand)\n"
 + (draft.note.trim() ? "📝 Anmerkung: " + draft.note.trim() + "\n" : "")
 + ((draft.q["druckbetankung"] || 0) > 0 ? "🎰 Jackpot bester Einkauf!" : "");
@@ -277,23 +281,29 @@ const slug = c => "c-" + c.toLowerCase().replace(/[^a-z]+/g, "-").replace(/-$/, 
 let spinning = false;
 function spin() {
 spinning = true;
-const SYM = ["🥐", "🍪", "🍒", "7️⃣", "🥨", "👑", "🍀"];
+const SYM = ["🥐", "🍪", "🍒", "7️⃣", "🥨", "👑", "🍀", "🤡"];
+const NOCLOWN = SYM.filter(x => x !== "🤡");
 const reelsEl = () => [...document.querySelectorAll(".reel")];
 const slotEl = () => $(".slotm");
 const hint = t => { const h = $("#slothint"); if (h) h.textContent = t; };
-// Alle drei Walzen zufällig – Gewinn nur mit Chance 1 zu 1.000.000
+// Alle drei Walzen zufällig. Clown (3× 🤡): Chance 1 zu 100.000 → 1 € Aufschlag.
+// Normaler Gewinn: Chance 1 zu 1.000.000.
+const CLOWN_CHANCE = 1 / 1; // TEST: 1 zu 1 – danach wieder auf 1 / 100000 stellen
 const WIN_CHANCE = 1 / 1000000;
 const pick = () => SYM[Math.floor(Math.random() * SYM.length)];
-let result;
-if (Math.random() < WIN_CHANCE) {
-const w = pick();
+let result, clown = false;
+if (Math.random() < CLOWN_CHANCE) {
+result = ["🤡", "🤡", "🤡"];
+clown = true;
+} else if (Math.random() < WIN_CHANCE) {
+const w = NOCLOWN[Math.floor(Math.random() * NOCLOWN.length)];
 result = [w, w, w];
 } else {
 do { result = [pick(), pick(), pick()]; } while (result[0] === result[1] && result[1] === result[2]);
 }
-const won = result[0] === result[1] && result[1] === result[2];
+const won = !clown && result[0] === result[1] && result[1] === result[2];
 const m = slotEl();
-m.classList.remove("win", "lose");
+m.classList.remove("win", "lose", "clown");
 m.classList.add("spinning");
 reelsEl().forEach(r => r.classList.remove("stop"));
 hint("🎰 Walzen drehen …");
@@ -306,8 +316,15 @@ const r = reelsEl()[n]; if (r) { r.textContent = result[n]; r.classList.add("sto
 }, 800 + n * 600));
 setTimeout(() => {
 spinning = false;
-const mm = slotEl(); if (mm) { mm.classList.remove("spinning"); mm.classList.add(won ? "win" : "lose"); }
+const mm = slotEl(); if (mm) { mm.classList.remove("spinning"); mm.classList.add(clown ? "clown" : won ? "win" : "lose"); }
+if (clown) {
+draft.clowns = (draft.clowns || 0) + 1;
+status = { t: "🤡 Clown gezogen: 1 € Aufschlag auf deine Bestellung!", c: "err" };
+render();
+hint("🤡 CLOWN!!! 1 zu 100.000 – 1 € Aufschlag, Pech gehabt!");
+} else {
 hint(won ? "👑 JACKPOT!!! 1 zu 1.000.000 – unglaublich!" : "😢 Leider verloren – nochmal ziehen!");
+}
 }, 800 + 2 * 600 + 400);
 }
 
@@ -353,7 +370,7 @@ h += '<div class="item' + (jp ? ' jackpot' : '') + '">'
 h += '</div>';
 
 const last = Object.entries(loadLast()).filter(([id, n]) => n > 0 && ITEMS.some(x => x.id === id));
-const payUrl = s.total > 0 ? "https://paypal.me/LHrauda/" + (s.total / 100).toFixed(2) + "EUR" : "#";
+const payUrl = s.base > 0 ? "https://paypal.me/LHrauda/" + (s.total / 100).toFixed(2) + "EUR" : "#";
 const rows = ITEMS.filter(i => (draft.q[i.id] || 0) > 0).map(i =>
 '<div class="rl"><span>' + draft.q[i.id] + '× ' + esc(i.n) + '</span><span>' + eur(i.p * draft.q[i.id]) + '</span></div>').join("")
 || '<div class="rl empty">– noch nichts gewählt –</div>';
@@ -367,6 +384,7 @@ h += '<div class="card" style="margin-top:20px">'
 + '<div class="dash"></div>' + rows + '<div class="dash"></div>'
 + '<div class="rl"><span>Ware</span><span>' + eur(s.ware) + '</span></div>'
 + '<div class="rl"><span>Pfand</span><span>' + eur(s.pfand) + '</span></div>'
++ (s.clown ? '<div class="rl"><span>🤡 Clown-Aufschlag' + (draft.clowns > 1 ? ' ×' + draft.clowns : '') + '</span><span>' + eur(s.clown) + '</span></div>' : '')
 + '<div class="dash"></div>'
 + '<div class="rl rt"><span>SUMME</span><span>' + eur(s.total) + '</span></div>'
 + '<div class="rf">Danke für deinen Einsatz!</div>'
@@ -377,7 +395,7 @@ h += '<div class="card" style="margin-top:20px">'
 + '<textarea id="note" rows="2" maxlength="200" placeholder="z. B. Brötchen bitte ungeschnitten">' + esc(draft.note) + '</textarea></div>'
 + '<button type="button" class="btn alt" id="reset">🔄 Neue Runde</button>'
 + '<a class="btn spin" id="wa" href="#" rel="noopener">💬 Per WhatsApp bestellen</a>'
-+ '<a class="btn alt pay" id="payb" href="' + payUrl + '"' + (s.total > 0 ? ' target="_blank" rel="noopener"' : '') + '>💳 Jetzt bezahlen' + (s.total > 0 ? ' (' + eur(s.total) + ')' : '') + '</a>'
++ '<a class="btn alt pay" id="payb" href="' + payUrl + '"' + (s.base > 0 ? ' target="_blank" rel="noopener"' : '') + '>💳 Jetzt bezahlen' + (s.base > 0 ? ' (' + eur(s.total) + ')' : '') + '</a>'
 + '<p class="msg ' + status.c + '">' + esc(status.t) + '</p></div>';
 $("#form").innerHTML = h;
 }
@@ -388,7 +406,7 @@ status = { t: "Bitte zuerst deinen Namen eintragen.", c: "err" };
 render();
 return false;
 }
-if (sums().total === 0) {
+if (sums().base === 0) {
 status = { t: "Wähle zuerst mindestens einen Artikel.", c: "err" };
 render();
 return false;
@@ -416,7 +434,7 @@ return true;
 document.addEventListener("click", async e => {
 const pb = e.target.closest("#payb");
 if (pb) {
-if (sums().total === 0) {
+if (sums().base === 0) {
 e.preventDefault();
 status = { t: "Wähle zuerst mindestens einen Artikel.", c: "err" };
 render();
@@ -467,6 +485,7 @@ render();
 } else if (b.id === "reset") {
 draft.q = {};
 draft.note = "";
+draft.clowns = 0;
 draft.no = newNo();
 status = { t: "Alles auf null – neue Runde, neues Glück!", c: "ok" };
 render();
