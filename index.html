@@ -288,7 +288,7 @@ const slotEl = () => $(".slotm");
 const hint = t => { const h = $("#slothint"); if (h) h.textContent = t; };
 // Alle drei Walzen zufällig. Clown (3× 🤡): Chance 1 zu 100.000 → 1 € Aufschlag.
 // Normaler Gewinn: Chance 1 zu 1.000.000.
-const CLOWN_CHANCE = 1 / 1; // TEST: 1 zu 1 – danach wieder auf 1 / 100000 stellen
+const CLOWN_CHANCE = 1 / 100000;
 const WIN_CHANCE = 1 / 1000000;
 const pick = () => SYM[Math.floor(Math.random() * SYM.length)];
 let result, clown = false;
