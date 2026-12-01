@@ -205,6 +205,10 @@ input[type=text],textarea{color:#fff;text-shadow:0 0 6px rgba(255,255,255,.5)}
 .marquee .tag{color:#fff;text-shadow:0 0 6px #fff,0 0 16px rgba(255,255,255,.7)}
 .marquee .crown-top{color:#fff;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 16px rgba(255,255,255,.9))}
 @media (prefers-reduced-motion:reduce){.marquee{animation:none}}
+
+/* Titel: zweizeilig, passt sich der Breite an */
+.marquee{padding:22px 10px 14px}
+.marquee h1{white-space:normal;overflow-wrap:anywhere;font-size:clamp(18px,6vw,48px);line-height:1.12;letter-spacing:.3px}
 </style>
 </head>
 <body>
@@ -212,7 +216,7 @@ input[type=text],textarea{color:#fff;text-shadow:0 0 6px rgba(255,255,255,.5)}
 <header>
 <div class="marquee">
 <svg class="crown crown-top" viewBox="0 0 64 44" aria-hidden="true"><path d="M4 10l14 12L32 2l14 20L60 10l-6 28H10z"/><rect x="10" y="40" width="44" height="4" rx="2"/><circle cx="4" cy="10" r="4"/><circle cx="32" cy="3" r="4"/><circle cx="60" cy="10" r="4"/></svg>
-<h1 class="gold">Arbeitszeitbetrug Royal</h1>
+<h1 class="gold">Arbeitszeitbetrug<br>Royal</h1>
 <div class="tag">Gute Backwaren. Noch bessere Tage.</div>
 </div>
 <div class="sides">
