@@ -165,6 +165,38 @@ input[type=text]::placeholder,textarea::placeholder{color:#6f6f6f}
 .jp svg{color:#fff;filter:drop-shadow(0 0 4px rgba(255,255,255,.6))}
 .fav{color:#a8a8a8}
 .fav.on{color:#fff;filter:drop-shadow(0 0 4px rgba(255,255,255,.6))}
+
+/* ===== Leuchtschrift + Gold: alles leuchtet ===== */
+:root{--ink:#fff;--mute:#fff;--gold:#ffd25a;--gold2:#d4a63a;--goldhi:#fff3c4}
+body{text-shadow:0 0 6px rgba(255,255,255,.55),0 0 14px rgba(255,255,255,.25)}
+h1{text-shadow:0 0 6px #fff,0 0 18px rgba(255,255,255,.7),0 0 40px rgba(255,255,255,.4)}
+.tag,.sides,.sub,.slothint,.msg,.pr small,.sum,.name-label,.note,.nm,.catnote,.rf-glow{color:#fff;text-shadow:0 0 6px rgba(255,255,255,.75),0 0 16px rgba(255,255,255,.35)}
+.msg.ok,.msg.err{text-shadow:0 0 8px currentColor}
+.cat{color:#fff;text-shadow:0 0 8px #fff,0 0 22px rgba(255,255,255,.5)}
+.chip,.chip.on{color:#fff;text-shadow:0 0 8px rgba(255,255,255,.8)}
+.pr,.tot,.qty b{color:#fff;text-shadow:0 0 8px #fff,0 0 20px rgba(255,255,255,.45)}
+.btn.alt,.qty button{color:#fff;text-shadow:0 0 8px rgba(255,255,255,.8)}
+.btn:not(.alt){text-shadow:none}
+.receipt,.receipt *{text-shadow:none}
+input[type=text],textarea{color:#fff;text-shadow:0 0 6px rgba(255,255,255,.5)}
+
+/* Produkte: goldener Rand + goldschimmernde Bilder */
+.item{border:2px solid #d4a63a;box-shadow:0 0 10px rgba(232,184,63,.45),inset 0 0 10px rgba(232,184,63,.12)}
+.thumb,.thumb-badge{box-shadow:0 0 0 2px #e8b83f,0 0 12px 3px rgba(255,205,80,.65),0 0 26px 6px rgba(255,190,50,.3);animation:goldshimmer 3.2s ease-in-out infinite}
+@keyframes goldshimmer{0%,100%{box-shadow:0 0 0 2px #d4a63a,0 0 10px 2px rgba(255,205,80,.5),0 0 20px 4px rgba(255,190,50,.22)}50%{box-shadow:0 0 0 2px #ffe08a,0 0 16px 5px rgba(255,220,110,.9),0 0 34px 10px rgba(255,195,60,.45)}}
+
+/* Jackpot & Special: ganz besonders hervorgehoben */
+.item.jackpot{border:3px solid #ffd25a;background:radial-gradient(ellipse at 50% 25%,#2a1d05,#0d0d0d 75%);animation:jppulse 1.8s ease-in-out infinite}
+@keyframes jppulse{0%,100%{box-shadow:0 0 14px rgba(255,200,70,.7),0 0 30px rgba(255,180,40,.35),inset 0 0 14px rgba(255,200,70,.25)}50%{box-shadow:0 0 24px rgba(255,225,120,1),0 0 52px rgba(255,190,50,.65),inset 0 0 22px rgba(255,210,90,.45)}}
+.item.jackpot .thumb{box-shadow:0 0 0 3px #ffe08a,0 0 20px 7px rgba(255,215,100,.95),0 0 44px 14px rgba(255,185,40,.55);animation:jpimg 1.8s ease-in-out infinite}
+@keyframes jpimg{0%,100%{box-shadow:0 0 0 3px #ffd25a,0 0 16px 5px rgba(255,210,90,.8),0 0 34px 10px rgba(255,185,40,.4)}50%{box-shadow:0 0 0 3px #fff3c4,0 0 28px 10px rgba(255,230,130,1),0 0 56px 18px rgba(255,190,50,.7)}}
+.jp span{font-size:14px;letter-spacing:2.5px;color:#ffe9a0;border:2px solid #ffd25a;background:linear-gradient(180deg,#5a3d05,#1c1202);text-shadow:0 0 6px #ffd25a,0 0 14px #ffb82e,0 0 28px #ffa500;box-shadow:0 0 12px rgba(255,200,70,.9);animation:jptext 1.8s ease-in-out infinite}
+@keyframes jptext{0%,100%{text-shadow:0 0 6px #ffd25a,0 0 14px #ffb82e,0 0 28px #ffa500}50%{text-shadow:0 0 8px #fff,0 0 20px #ffd25a,0 0 40px #ffb82e,0 0 60px #ffa500}}
+.jp svg{width:26px;color:#ffd25a;filter:drop-shadow(0 0 6px #ffd25a) drop-shadow(0 0 14px #ffb82e)}
+.item.jackpot .nm{color:#ffe9a0;font-weight:800;text-shadow:0 0 8px #ffd25a,0 0 20px #ffb82e}
+.item.jackpot .pr{color:#fff3c4;text-shadow:0 0 8px #ffd25a,0 0 22px #ffb82e}
+.item.jackpot .note{color:#ffe9a0;text-shadow:0 0 8px rgba(255,210,90,.8)}
+@media (prefers-reduced-motion:reduce){.thumb,.thumb-badge,.item.jackpot,.item.jackpot .thumb,.jp span{animation:none}}
 </style>
 </head>
 <body>
