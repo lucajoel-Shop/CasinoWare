@@ -10,6 +10,7 @@
 <meta property="og:description" content="Backwaren, Snacks und Getränke aussuchen und per WhatsApp bestellen.">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Arbeitszeitbetrug Royal">
@@ -39,7 +40,7 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%}
 body{margin:0;color:var(--ink);font:16px/1.4 var(--serif);min-height:100vh;
   padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);background:var(--bg);
   text-shadow:0 0 6px rgba(255,255,255,.55),0 0 14px rgba(255,255,255,.25);
@@ -119,7 +120,7 @@ textarea:focus,input[type=text]:focus{border-color:#fff;outline:none;box-shadow:
 .media{position:relative;width:100%;padding:6px 6px 0}
 .thumb,.thumb-badge{display:block;width:100%;aspect-ratio:1/1;border-radius:50%;background:#fff;
   box-shadow:0 0 0 2px #e8b83f,0 0 12px 3px rgba(255,205,80,.65),0 0 26px 6px rgba(255,190,50,.3)}
-.thumb{object-fit:contain;padding:7%;-webkit-user-drag:none;user-select:none}
+.thumb{object-fit:contain;padding:7%;-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none}
 .thumb-badge{display:flex;align-items:center;justify-content:center;font-size:40px;background:var(--surf2)}
 /* Goldschimmer: pulsierende Ebene (nur Opacity = flüssig & sparsam) */
 .media::after{content:"";position:absolute;left:6px;right:6px;top:6px;aspect-ratio:1/1;border-radius:50%;pointer-events:none;opacity:0;
@@ -142,13 +143,17 @@ textarea:focus,input[type=text]:focus{border-color:#fff;outline:none;box-shadow:
   padding:3px;background:#000;transition:border-color .2s,box-shadow .2s}
 .item .nm+.pr+.qty{margin-top:8px}
 .item.has .qty{border-color:#fff;box-shadow:0 0 10px rgba(255,255,255,.4)}
-.qty button{position:relative;width:28px;height:28px;border-radius:50%;border:1.5px solid #454545;background:var(--surf2);color:#fff;
+.qty button{position:relative;flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:1.5px solid #454545;background:var(--surf2);color:#fff;
   font:700 18px/1 var(--serif);cursor:pointer;padding:0;display:grid;place-items:center;transition:transform .1s,opacity .2s;
   text-shadow:0 0 8px rgba(255,255,255,.8)}
 .qty button::after{content:"";position:absolute;inset:-6px}
 .qty button:active{transform:scale(.9)}
+.qty button,.fav,.lever{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .qty button:disabled{opacity:.3;cursor:default}
-.qty output{min-width:18px;text-align:center;font-size:16px;font-weight:700;color:#fff;text-shadow:var(--glow-strong)}
+.item.soldout{opacity:.55;filter:grayscale(.7)}
+.sold{margin-top:auto;padding:8px 0 6px;font-family:var(--disp);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#fff}
+.item .nm+.pr+.sold{margin-top:8px}
+.qty output{display:inline-block;min-width:18px;text-align:center;font-size:16px;font-weight:700;color:#fff;text-shadow:var(--glow-strong)}
 
 /* ---------- Jackpot & Special ---------- */
 .item.jackpot{isolation:isolate;padding-top:22px;border:3px solid var(--gold);background:radial-gradient(ellipse at 50% 25%,#2a1d05,#0d0d0d 75%);
@@ -163,7 +168,7 @@ textarea:focus,input[type=text]:focus{border-color:#fff;outline:none;box-shadow:
 .jp{position:absolute;top:-16px;left:50%;transform:translateX(-50%);z-index:3;width:88%;text-align:center}
 .jp svg{width:26px;margin:0 auto -4px;color:var(--gold);filter:drop-shadow(0 0 6px #ffd25a) drop-shadow(0 0 14px #ffb82e)}
 .jp span{display:block;padding:2px 0;border:2px solid var(--gold);border-radius:6px 6px 14px 14px;
-  background:linear-gradient(180deg,#5a3d05,#1c1202);font-family:var(--disp);font-weight:700;font-size:14px;letter-spacing:2.5px;color:#ffe9a0;
+  background:linear-gradient(180deg,#5a3d05,#1c1202);font-family:var(--disp);font-weight:700;font-size:clamp(10px,3.5vw,14px);letter-spacing:clamp(1px,.65vw,2.5px);white-space:nowrap;color:#ffe9a0;
   text-shadow:0 0 6px #ffd25a,0 0 14px #ffb82e,0 0 28px #ffa500;box-shadow:0 0 12px rgba(255,200,70,.9);animation:jptext 1.8s ease-in-out infinite}
 .item.jackpot .nm{color:#ffe9a0;font-weight:800;text-shadow:0 0 8px #ffd25a,0 0 20px #ffb82e}
 .item.jackpot .pr{color:var(--goldhi);text-shadow:0 0 8px #ffd25a,0 0 22px #ffb82e}
@@ -191,16 +196,16 @@ textarea:focus,input[type=text]:focus{border-color:#fff;outline:none;box-shadow:
   font-family:"Courier New",Courier,monospace;font-size:14px;line-height:1.35;text-shadow:none}
 .receipt::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;
   background:linear-gradient(135deg,#cdcdcd 5px,transparent 0) 0 0/14px 10px,linear-gradient(225deg,#cdcdcd 5px,transparent 0) 0 0/14px 10px}
-.rh{text-align:center;font-weight:700;font-size:19px;letter-spacing:2px}
+.rh{text-align:center;font-weight:700;font-size:clamp(14px,5vw,19px);letter-spacing:clamp(.5px,.5vw,2px);overflow-wrap:anywhere}
 .rs{text-align:center;font-size:12px;letter-spacing:3px;margin-top:2px}
-.rm{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:12px;color:#555}
+.rm{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:12px;color:#3d3d3d}
 .dash{border-top:2px dashed #555;margin:9px 0}
 .rl{display:flex;justify-content:space-between;gap:10px;padding:1px 0}
 .rl span:first-child{overflow-wrap:anywhere}
 .rl span:last-child{white-space:nowrap}
-.rl.empty{justify-content:center;color:#888}
+.rl.empty{justify-content:center;color:#4a4a4a}
 .rl.rt{font-weight:700;font-size:19px}
-.rf{text-align:center;margin-top:10px;font-size:12px;color:#555}
+.rf{text-align:center;margin-top:10px;font-size:12px;color:#3d3d3d}
 
 /* ---------- Slot-Maschine ---------- */
 .slotwrap{margin:0 0 6px}
@@ -231,6 +236,8 @@ textarea:focus,input[type=text]:focus{border-color:#fff;outline:none;box-shadow:
 
 /* ---------- Animationen ---------- */
 @keyframes pulse{0%,100%{opacity:0}50%{opacity:1}}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.4)}100%{transform:scale(1)}}
+.qty output.bump{animation:bump .25s ease-out}
 @keyframes jptext{0%,100%{text-shadow:0 0 6px #ffd25a,0 0 14px #ffb82e,0 0 28px #ffa500}50%{text-shadow:0 0 8px #fff,0 0 20px #ffd25a,0 0 40px #ffb82e,0 0 60px #ffa500}}
 @keyframes reelblur{0%,100%{transform:translateY(-9px);filter:blur(1.5px)}50%{transform:translateY(9px);filter:blur(1.5px)}}
 @keyframes reelpop{0%{transform:translateY(-14px)}60%{transform:translateY(4px)}100%{transform:none}}
@@ -239,6 +246,8 @@ textarea:focus,input[type=text]:focus{border-color:#fff;outline:none;box-shadow:
 @keyframes winglow{from{border-color:#262626}to{border-color:#e4e4e4}}
 @keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
 
+@media (max-width:389px){.qty button{width:26px;height:26px;font-size:17px}.qty output{min-width:14px}}
+@media (max-width:339px){.qty button{width:22px;height:22px;font-size:15px}.qty output{min-width:12px;font-size:15px}.nm{font-size:12px}}
 @media (min-width:600px){
   .grid{gap:14px;padding:14px}
   .item{padding:12px 10px}
@@ -301,6 +310,7 @@ const MAX_QTY = 99;
            Steht nur auf der Karte, nicht in der WhatsApp-Nachricht. Leer lassen ("") = nichts.
    tag   = (optional) Banner über der Karte, z. B. tag: "JACKPOT" oder tag: "SPECIAL".
            Die Karte wird dann golden hervorgehoben. Nicht eintragen = normale Karte.
+   out   = (optional) out: true → Karte ausgegraut mit "Ausverkauft", nicht bestellbar.
    ============================================================ */
 /* Zusatztext in der Überschrift einer Kategorie (leer / nicht eintragen = nichts) */
 const CAT_NOTES = { "Getränke": "nur Zero" };
@@ -356,7 +366,7 @@ function loadLast() {
   const out = {};
   try {
     const r = JSON.parse(localStorage.getItem(LAST_KEY) || "{}");
-    ITEMS.forEach(i => { const n = Number(r[i.id]); if (Number.isInteger(n) && n > 0) out[i.id] = Math.min(n, MAX_QTY); });
+    ITEMS.forEach(i => { const n = Number(r[i.id]); if (!i.out && Number.isInteger(n) && n > 0) out[i.id] = Math.min(n, MAX_QTY); });
   } catch (e) {}
   return out;
 }
@@ -373,7 +383,7 @@ function loadDraft() {
   try {
     const r = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || "null");
     if (r && typeof r === "object") {
-      ITEMS.forEach(i => { const n = Number(r.q && r.q[i.id]); if (Number.isInteger(n) && n > 0) d.q[i.id] = Math.min(n, MAX_QTY); });
+      ITEMS.forEach(i => { const n = Number(r.q && r.q[i.id]); if (!i.out && Number.isInteger(n) && n > 0) d.q[i.id] = Math.min(n, MAX_QTY); });
       if (typeof r.note === "string") d.note = r.note.slice(0, 200);
       if (/^\d{4}$/.test(String(r.no))) d.no = String(r.no);
       const c = Number(r.clowns); if (Number.isInteger(c) && c > 0) d.clowns = Math.min(c, 99);
@@ -434,6 +444,7 @@ const pick = () => SYM[Math.floor(Math.random() * SYM.length)];
 
 function spin() {
   spinning = true;
+  $("#lever").setAttribute("aria-disabled", "true");
   let result, clown = false;
   if (Math.random() < CLOWN_CHANCE) {
     result = ["🤡", "🤡", "🤡"];
@@ -460,6 +471,7 @@ function spin() {
   }, 800 + n * 600));
   setTimeout(() => {
     spinning = false;
+    $("#lever").removeAttribute("aria-disabled");
     const mm = slotEl(); if (mm) { mm.classList.remove("spinning"); mm.classList.add(clown ? "clown" : won ? "win" : "lose"); }
     if (clown) {
       draft.clowns = (draft.clowns || 0) + 1;
@@ -498,18 +510,19 @@ function buildPage() {
       : '<div class="thumb-badge" aria-hidden="true">' + esc(i.emoji) + '</div>';
     const fav = !!draft.fav[i.id];
     const delay = "-" + ((n++ * 0.53) % 3.2).toFixed(2) + "s";
-    h += '<div class="item' + (i.tag ? ' jackpot' : '') + '" data-id="' + esc(i.id) + '" style="--d:' + delay + '">'
+    h += '<div class="item' + (i.tag ? ' jackpot' : '') + (i.out ? ' soldout' : '') + '" data-id="' + esc(i.id) + '" style="--d:' + delay + '">'
       + (i.tag ? '<div class="jp">' + CROWN + '<span>' + esc(i.tag) + '</span></div>' : '')
       + '<button type="button" class="fav' + (fav ? ' on' : '') + '" data-f="' + esc(i.id) + '" aria-label="Favorit: ' + esc(i.n) + '" aria-pressed="' + fav + '">' + HEART + '</button>'
       + '<div class="media">' + img + '</div>'
       + '<div class="nm">' + esc(i.n) + '</div>'
       + (i.note ? '<div class="note">' + esc(i.note) + '</div>' : '')
       + '<div class="pr">' + eur(i.p) + (i.d ? '<small>+ ' + eur(PFAND * i.d) + ' Pfand</small>' : '') + '</div>'
-      + '<div class="qty">'
+      + (i.out ? '<div class="sold">Ausverkauft</div></div>'
+      : '<div class="qty">'
       + '<button type="button" data-m="' + esc(i.id) + '" aria-label="' + esc(i.n) + ' entfernen">−</button>'
       + '<output aria-label="Menge ' + esc(i.n) + '">0</output>'
       + '<button type="button" data-p="' + esc(i.id) + '" aria-label="' + esc(i.n) + ' hinzufügen">+</button>'
-      + '</div></div>';
+      + '</div></div>');
   });
   h += '</div>';
 
@@ -527,7 +540,7 @@ function buildPage() {
   $("#form").innerHTML = h;
 
   $$(".item").forEach(el => {
-    cards[el.dataset.id] = { el, out: el.querySelector("output"), minus: el.querySelector("[data-m]"), plus: el.querySelector("[data-p]") };
+    if (el.querySelector("output")) cards[el.dataset.id] = { el, out: el.querySelector("output"), minus: el.querySelector("[data-m]"), plus: el.querySelector("[data-p]") };
   });
 }
 
@@ -548,13 +561,17 @@ function receiptHTML(s) {
 }
 
 /* ---------- Anzeige aktualisieren (ohne die Seite neu zu bauen) ---------- */
-let bonVisible = false;
+let bonVisible = false, uiReady = false;
 function updateUI() {
   const s = sums();
   ITEMS.forEach(i => {
-    const q = draft.q[i.id] || 0, c = cards[i.id];
+    const c = cards[i.id]; if (!c) return;
+    const q = draft.q[i.id] || 0;
     c.el.classList.toggle("has", q > 0);
-    if (c.out.textContent !== String(q)) c.out.textContent = q;
+    if (c.out.textContent !== String(q)) {
+      c.out.textContent = q;
+      if (uiReady) { c.out.classList.remove("bump"); void c.out.offsetWidth; c.out.classList.add("bump"); }
+    }
     c.minus.disabled = q === 0;
     c.plus.disabled = q >= MAX_QTY;
   });
@@ -563,7 +580,7 @@ function updateUI() {
   const pay = $("#payb");
   if (s.base > 0) {
     pay.href = "https://paypal.me/LHrauda/" + (s.total / 100).toFixed(2) + "EUR";
-    pay.target = "_blank"; pay.rel = "noopener";
+    pay.target = "_blank"; pay.rel = "noopener noreferrer";
   } else {
     pay.href = "#"; pay.removeAttribute("target");
   }
@@ -579,10 +596,12 @@ function updateUI() {
   cb.classList.toggle("off", off);
   cb.setAttribute("aria-hidden", off ? "true" : "false");
   cb.tabIndex = off ? -1 : 0;
+  uiReady = true;
 }
 function commit() { updateUI(); saveDraft(); }
 
 function setQty(id, delta) {
+  if (!cards[id]) return;
   const cur = draft.q[id] || 0;
   const n = Math.min(MAX_QTY, Math.max(0, cur + delta));
   if (n === cur) return;
@@ -650,6 +669,7 @@ document.addEventListener("click", e => {
     const url = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(orderText());
     saveLast(draft.q);
     lastOrder = loadLast();
+    status = { t: "💬 WhatsApp geöffnet – dort noch auf „Senden“ tippen!", c: "ok" };
     updateUI();
     const win = window.open(url, "_blank");
     if (win) { try { win.opener = null; } catch (err) {} } else { location.href = url; }
@@ -681,6 +701,9 @@ document.addEventListener("click", e => {
   }
 });
 
+document.addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.id === "nm") { e.preventDefault(); e.target.blur(); }
+});
 document.addEventListener("input", e => {
   if (e.target.id === "nm") { draft.name = e.target.value; saveName(draft.name); }
   if (e.target.id === "note") { draft.note = e.target.value; saveDraft(); }
