@@ -261,6 +261,36 @@ textarea:focus,input[type=text]:focus{border-color:#fff;outline:none;box-shadow:
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+/* ---------- Special (eisweiß) neben Jackpot (gold) ---------- */
+.item.jackpot.special{border-color:#cfe8ff;background:radial-gradient(ellipse at 50% 25%,#0c1a2a,#0d0d0d 75%);
+  box-shadow:0 0 14px rgba(190,225,255,.7),0 0 30px rgba(150,200,255,.35),inset 0 0 14px rgba(190,225,255,.25)}
+.item.jackpot.special.has{border-color:#fff}
+.item.jackpot.special::after{box-shadow:0 0 24px rgba(220,240,255,1),0 0 52px rgba(150,200,255,.65),inset 0 0 22px rgba(190,225,255,.45)}
+.item.jackpot.special .thumb,.item.jackpot.special .thumb-badge{box-shadow:0 0 0 3px #cfe8ff,0 0 16px 5px rgba(190,225,255,.8),0 0 34px 10px rgba(150,200,255,.4)}
+.item.jackpot.special .media::after{box-shadow:0 0 0 3px #fff,0 0 28px 10px rgba(220,240,255,1),0 0 56px 18px rgba(150,200,255,.7)}
+.item.jackpot.special .jp svg{color:#cfe8ff;filter:drop-shadow(0 0 6px #cfe8ff) drop-shadow(0 0 14px #8fc4ff)}
+.item.jackpot.special .jp span{border-color:#cfe8ff;background:linear-gradient(180deg,#183050,#08121f);color:#fff;
+  text-shadow:0 0 6px #cfe8ff,0 0 14px #8fc4ff,0 0 28px #5aa8ff;box-shadow:0 0 12px rgba(190,225,255,.9)}
+.item.jackpot.special .nm,.item.jackpot.special .note{color:#e8f4ff;text-shadow:0 0 8px #cfe8ff,0 0 20px #8fc4ff}
+.item.jackpot.special .pr{color:#fff;text-shadow:0 0 8px #cfe8ff,0 0 22px #8fc4ff}
+
+/* ---------- Zähler, Ton-Schalter, Konfetti ---------- */
+.slotmeta{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;font-family:var(--disp);font-size:11px;letter-spacing:1px;
+  color:#fff;margin:0 0 8px;text-shadow:var(--glow-text)}
+#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+.cf{position:absolute;top:-48px;text-shadow:none;animation:cffall linear forwards}
+@keyframes cffall{to{transform:translateY(112vh) rotate(540deg)}}
+/* ---------- Suche, Filter, Abholzeit, Aktion, Bestellschluss ---------- */
+.toolbar{display:flex;gap:8px;align-items:center;margin:4px 0 6px}
+.toolbar input[type=search]{flex:1;min-width:0;font:inherit;font-size:16px;font-weight:600;background:#000;color:#fff;border:1.5px solid #1c1c1c;
+  border-radius:999px;padding:10px 16px;text-shadow:0 0 6px rgba(255,255,255,.5);transition:border-color .15s}
+.toolbar input[type=search]::placeholder{color:#8a8a8a;text-shadow:none}
+.toolbar input[type=search]:focus{border-color:#fff;outline:none;box-shadow:0 0 0 3px rgba(255,210,90,.35)}
+.favfilter{flex:0 0 auto;font:700 13px var(--disp);letter-spacing:.8px;color:#fff;background:transparent;border:1.5px solid #3a3a3a;border-radius:999px;
+  padding:10px 14px;cursor:pointer;text-shadow:var(--glow-text)}
+.favfilter.on{border-color:#fff;background:var(--surf2);box-shadow:0 0 10px rgba(255,255,255,.4)}
+.closed{margin:10px 6px 0;padding:10px 14px;text-align:center;font-weight:700;border:1.5px solid #ff9a9a;border-radius:12px;color:#ffb0b0;
+  text-shadow:0 0 8px rgba(255,120,120,.7)}
 </style>
 </head>
 <body>
@@ -278,17 +308,27 @@ textarea:focus,input[type=text]:focus{border-color:#fff;outline:none;box-shadow:
 <p class="sub">Name eintragen, Mengen wählen, dann per WhatsApp abschicken.</p>
 </header>
 
+<p class="closed" id="closed" role="status" hidden></p>
+
 <section class="slotwrap" aria-label="Slot-Maschine">
 <div class="slotm"><div class="slot" aria-hidden="true"><div class="reel">🥐</div><div class="reel">👑</div><div class="reel">🥐</div></div><button type="button" class="lever" id="lever" aria-label="Hebel ziehen"></button></div>
 <div class="slothint" id="slothint" role="status" aria-live="polite">👆 Zieh am Hebel!</div>
+<div class="slotmeta"><span id="losses">Verlorene Spins: 0</span></div>
 </section>
 
+<div class="toolbar">
+<input type="search" id="q" placeholder="🔍 Produkt suchen …" aria-label="Produkt suchen" autocomplete="off" enterkeyhint="search">
+<button type="button" class="favfilter" id="favf" aria-pressed="false" hidden>♥ Favoriten</button>
+</div>
 <nav class="chips" id="chips" aria-label="Kategorien"></nav>
 
 <noscript><p class="sub">Für diese Seite wird JavaScript benötigt.</p></noscript>
 <div id="form"></div>
+<p class="sub" id="nores" hidden>Nichts gefunden – probier einen anderen Begriff.</p>
 
 </main>
+
+<div id="confetti" aria-hidden="true"></div>
 
 <a class="cartbar off" id="cartbar" href="#bon" aria-label="Zum Kassenbon springen" aria-hidden="true" tabindex="-1">
 <span>🛒 <b id="cartcount">0</b> Artikel · <b id="carttotal">0,00 €</b></span><span class="go">Zum Bon ↓</span>
@@ -298,6 +338,7 @@ textarea:focus,input[type=text]:focus{border-color:#fff;outline:none;box-shadow:
 const PHONE = "4917656998961";
 const PFAND = 25;
 const MAX_QTY = 99;
+const ORDER_DEADLINE = "11:30";   // Bestellschluss, z. B. "09:30" ("" = kein Bestellschluss)
 
 /* ============================================================
    PRODUKTLISTE – hier kannst du alles anpassen (eine Zeile = ein Produkt)
@@ -352,8 +393,9 @@ const fmt = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 2, maximumFr
 const eur = c => fmt.format(c / 100) + " €";
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const slug = c => "c-" + c.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
+const BYID = Object.fromEntries(ITEMS.map(i => [i.id, i]));
+const norm = t => String(t).replace(/ß/g, "ss").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const newNo = () => String(1000 + Math.floor(Math.random() * 9000));
-const buzz = ms => { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} };
 
 /* ---------- Speicher (alles in try/catch: Privat-Modus & Co. dürfen nichts kaputt machen) ---------- */
 const NAME_KEY = "bakeryroyale-name";   /* interne Schlüssel bewusst unverändert, damit gemerkte Namen erhalten bleiben */
@@ -409,7 +451,7 @@ function sums() {
     ware += q * i.p;
     if (i.d) pfand += q * PFAND * i.d;
   });
-  const clown = (draft.clowns || 0) * 100;
+  const clown = (draft.clowns || 0) * CLOWN_FEE;
   return { ware, pfand, clown, count, base: ware + pfand, total: ware + pfand + clown };
 }
 
@@ -429,6 +471,29 @@ function orderText() {
 const CROWN = '<svg viewBox="0 0 64 44" aria-hidden="true" fill="currentColor"><path d="M4 10l14 12L32 2l14 20L60 10l-6 28H10z"/><rect x="10" y="40" width="44" height="4" rx="2"/></svg>';
 const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2 0 3.6 1.1 5.4 3.1 1.8-2 3.4-3.1 5.4-3.1 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z" stroke-linejoin="round"/></svg>';
 
+/* ---------- Konfetti & Zähler ---------- */
+const LOSS_KEY = "azbr-losses";
+const reduceMotion = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+const oneIn = p => "1 zu " + Math.round(1 / p).toLocaleString("de-DE");
+let losses = 0;
+try { losses = Math.max(0, parseInt(localStorage.getItem(LOSS_KEY) || "0", 10) || 0); } catch (e) {}
+function showMeta() { $("#losses").textContent = "Verlorene Spins: " + losses.toLocaleString("de-DE"); }
+function countLoss() { losses++; try { localStorage.setItem(LOSS_KEY, String(losses)); } catch (e) {} showMeta(); }
+function confetti(list, n) {
+  if (reduceMotion) return;
+  const box = $("#confetti");
+  for (let k = 0; k < n; k++) {
+    const s = document.createElement("span");
+    s.className = "cf"; s.textContent = list[k % list.length];
+    s.style.left = (Math.random() * 100) + "%";
+    s.style.fontSize = (18 + Math.random() * 18) + "px";
+    s.style.animationDuration = (2 + Math.random() * 1.6) + "s";
+    s.style.animationDelay = (Math.random() * .6) + "s";
+    box.appendChild(s);
+    setTimeout(() => s.remove(), 4600);
+  }
+}
+
 /* ---------- Slot-Maschine ---------- */
 let spinning = false;
 const SYM = ["🥐", "🍪", "🍒", "7️⃣", "🥨", "👑", "🍀", "🤡"];
@@ -439,6 +504,7 @@ const hint = t => { const h = $("#slothint"); if (h) h.textContent = t; };
 // Alle drei Walzen zufällig. Clown (3× 🤡): Chance 1 zu 100.000 → 1 € Aufschlag.
 // Normaler Gewinn: Chance 1 zu 1.000.000.
 const CLOWN_CHANCE = 1 / 100000;
+const CLOWN_FEE = 100;   // Aufschlag in Cent (100 = 1 €)
 const WIN_CHANCE = 1 / 1000000;
 const pick = () => SYM[Math.floor(Math.random() * SYM.length)];
 
@@ -461,7 +527,6 @@ function spin() {
   m.classList.add("spinning");
   reelsEl().forEach(r => r.classList.remove("stop"));
   hint("🎰 Walzen drehen …");
-  buzz(20);
   const timers = [0, 1, 2].map(n => setInterval(() => {
     const r = reelsEl()[n]; if (r) r.textContent = pick();
   }, 70));
@@ -475,12 +540,16 @@ function spin() {
     const mm = slotEl(); if (mm) { mm.classList.remove("spinning"); mm.classList.add(clown ? "clown" : won ? "win" : "lose"); }
     if (clown) {
       draft.clowns = (draft.clowns || 0) + 1;
-      status = { t: "🤡 Clown gezogen: 1 € Aufschlag auf deine Bestellung!", c: "err" };
+      status = { t: "🤡 Clown gezogen: " + eur(CLOWN_FEE) + " Aufschlag auf deine Bestellung!", c: "err" };
       commit();
-      buzz([60, 40, 60]);
-      hint("🤡 CLOWN!!! 1 zu 100.000 – 1 € Aufschlag, Pech gehabt!");
+      countLoss(); confetti(["🤡"], 28);
+      hint("🤡 CLOWN!!! " + oneIn(CLOWN_CHANCE) + " – " + eur(CLOWN_FEE) + " Aufschlag, Pech gehabt!");
+    } else if (won) {
+      confetti(["✨", "👑", "🪙"], 36);
+      hint("👑 JACKPOT!!! " + oneIn(WIN_CHANCE) + " – unglaublich!");
     } else {
-      hint(won ? "👑 JACKPOT!!! 1 zu 1.000.000 – unglaublich!" : "😢 Leider verloren – nochmal ziehen!");
+      countLoss();
+      hint("😢 Leider verloren – nochmal ziehen!");
     }
   }, 800 + 2 * 600 + 400);
 }
@@ -510,7 +579,7 @@ function buildPage() {
       : '<div class="thumb-badge" aria-hidden="true">' + esc(i.emoji) + '</div>';
     const fav = !!draft.fav[i.id];
     const delay = "-" + ((n++ * 0.53) % 3.2).toFixed(2) + "s";
-    h += '<div class="item' + (i.tag ? ' jackpot' : '') + (i.out ? ' soldout' : '') + '" data-id="' + esc(i.id) + '" style="--d:' + delay + '">'
+    h += '<div class="item' + (i.tag ? ' jackpot' + (/special/i.test(i.tag) ? ' special' : '') : '') + (i.out ? ' soldout' : '') + '" data-id="' + esc(i.id) + '" style="--d:' + delay + '">'
       + (i.tag ? '<div class="jp">' + CROWN + '<span>' + esc(i.tag) + '</span></div>' : '')
       + '<button type="button" class="fav' + (fav ? ' on' : '') + '" data-f="' + esc(i.id) + '" aria-label="Favorit: ' + esc(i.n) + '" aria-pressed="' + fav + '">' + HEART + '</button>'
       + '<div class="media">' + img + '</div>'
@@ -576,6 +645,7 @@ function updateUI() {
     c.plus.disabled = q >= MAX_QTY;
   });
   $("#receipt").innerHTML = receiptHTML(s);
+  const cl = $("#closed"), isC = isClosed(); cl.hidden = !isC; if (isC) cl.textContent = closedText();
 
   const pay = $("#payb");
   if (s.base > 0) {
@@ -587,7 +657,13 @@ function updateUI() {
   pay.textContent = "💳 Jetzt bezahlen" + (s.base > 0 ? " (" + eur(s.total) + ")" : "");
 
   const m = $("#msg"); m.textContent = status.t; m.className = "msg " + status.c;
-  $("#again").hidden = !Object.keys(lastOrder).length;
+  const ak = Object.keys(lastOrder), ab = $("#again");
+  ab.hidden = !ak.length;
+  if (ak.length) {
+    let cnt = 0, tot = 0;
+    ak.forEach(id => { const i = BYID[id]; if (i) { cnt += lastOrder[id]; tot += lastOrder[id] * (i.p + (i.d ? PFAND * i.d : 0)); } });
+    ab.textContent = "🔁 Wie letztes Mal (" + cnt + " Artikel · " + eur(tot) + ")";
+  }
 
   $("#cartcount").textContent = s.count;
   $("#carttotal").textContent = eur(s.total);
@@ -608,10 +684,22 @@ function setQty(id, delta) {
   if (n > 0) draft.q[id] = n; else delete draft.q[id];
   status = { t: "", c: "" };
   commit();
-  buzz(8);
 }
 
+function isClosed() {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(ORDER_DEADLINE);
+  if (!m) return false;
+  const n = new Date();
+  return n.getHours() * 60 + n.getMinutes() > (+m[1]) * 60 + (+m[2]);
+}
+function closedText() { return "⏰ Bestellschluss war um " + ORDER_DEADLINE + " Uhr – heute leider geschlossen."; }
+
 function check() {
+  if (isClosed()) {
+    status = { t: closedText(), c: "err" };
+    updateUI();
+    return false;
+  }
   if (!draft.name.trim()) {
     status = { t: "Bitte zuerst deinen Namen eintragen.", c: "err" };
     updateUI();
@@ -650,6 +738,18 @@ function resetRound() {
   commit();
 }
 
+/* ---------- Plus/Minus gedrückt halten = schnell weiterzählen ---------- */
+let holdT = null, holdI = null, held = false;
+function stopHold() { clearTimeout(holdT); clearInterval(holdI); holdT = holdI = null; }
+document.addEventListener("pointerdown", e => {
+  const b = e.target.closest(".qty button");
+  stopHold(); held = false;
+  if (!b || b.disabled) return;
+  const id = b.dataset.p || b.dataset.m, d = b.dataset.p ? 1 : -1;
+  holdT = setTimeout(() => { held = true; setQty(id, d); holdI = setInterval(() => setQty(id, d), 110); }, 450);
+});
+["pointerup", "pointercancel", "scroll", "blur"].forEach(ev => addEventListener(ev, stopHold, { passive: true }));
+
 /* ---------- Klicks ---------- */
 document.addEventListener("click", e => {
   const t = e.target;
@@ -680,6 +780,7 @@ document.addEventListener("click", e => {
   if (t.closest("#lever")) { if (!spinning) spin(); return; }
   const b = t.closest("button");
   if (!b) return;
+  if ((b.dataset.p || b.dataset.m) && held) { held = false; return; }
 
   if (b.dataset.f) {
     const id = b.dataset.f;
@@ -688,6 +789,10 @@ document.addEventListener("click", e => {
     b.classList.toggle("on", !!draft.fav[id]);
     b.setAttribute("aria-pressed", String(!!draft.fav[id]));
     saveFav();
+    refreshFavFilter();
+  } else if (b.id === "favf") {
+    favOnly = !favOnly;
+    refreshFavFilter();
   } else if (b.dataset.p) {
     setQty(b.dataset.p, 1);
   } else if (b.dataset.m) {
@@ -698,6 +803,7 @@ document.addEventListener("click", e => {
     commit();
   } else if (b.id === "reset") {
     resetRound();
+
   }
 });
 
@@ -707,7 +813,35 @@ document.addEventListener("keydown", e => {
 document.addEventListener("input", e => {
   if (e.target.id === "nm") { draft.name = e.target.value; saveName(draft.name); }
   if (e.target.id === "note") { draft.note = e.target.value; saveDraft(); }
+  if (e.target.id === "q") applyFilter();
 });
+
+/* ---------- Suche & Favoriten-Filter ---------- */
+let favOnly = false;
+function applyFilter() {
+  const words = norm($("#q").value.trim()).split(/\s+/).filter(Boolean);
+  let any = false;
+  catEls.forEach((cat, k) => {
+    const grid = cat.nextElementSibling; let n = 0;
+    grid.querySelectorAll(".item").forEach(el => {
+      const i = BYID[el.dataset.id];
+      const hay = norm(i.n + " " + (i.note || "") + " " + i.cat);
+      const ok = words.every(w => hay.includes(w)) && (!favOnly || draft.fav[i.id]);
+      el.hidden = !ok; if (ok) n++;
+    });
+    cat.hidden = grid.hidden = n === 0;
+    if (chipEls[k]) chipEls[k].hidden = n === 0;
+    if (n) any = true;
+  });
+  $("#nores").hidden = any;
+  onScroll();
+}
+function refreshFavFilter() {
+  const has = Object.keys(draft.fav).length > 0, b = $("#favf");
+  if (!has) favOnly = false;
+  b.hidden = !has; b.classList.toggle("on", favOnly); b.setAttribute("aria-pressed", String(favOnly));
+  applyFilter();
+}
 
 /* ---------- Kategorie-Leiste: folgt dem Scrollen ---------- */
 let chipEls = [], catEls = [], activeChip = -1;
@@ -727,7 +861,7 @@ let ticking = false;
 function onScroll() {
   ticking = false;
   let cur = 0;
-  catEls.forEach((c, k) => { if (c.getBoundingClientRect().top <= 120) cur = k; });
+  catEls.forEach((c, k) => { if (!c.hidden && c.getBoundingClientRect().top <= 120) cur = k; });
   setActiveChip(cur);
   const bon = $("#bon");
   const vis = bon ? bon.getBoundingClientRect().top < window.innerHeight - 70 : false;
@@ -772,8 +906,10 @@ chipEls = $$(".chip");
 catEls = $$(".cat");
 activeChip = 0;
 chipEls[0].setAttribute("aria-current", "true");
+showMeta();
 updateUI();
-onScroll();
+refreshFavFilter();
+setInterval(updateUI, 60000);
 </script>
 </body>
 </html>
