@@ -427,10 +427,10 @@ const newNo = () => String(1000 + Math.floor(Math.random() * 9000));
 /* ---------- Casino-Server (Absicherung gegen Fälschen) ----------
    Leer lassen = alter Modus (nur Verschleierung, kein echter Schutz).
    Eintragen = Ergebnis wird auf dem Server ausgelost und unterschrieben, z. B. "https://azbr.DEINNAME.workers.dev" */
-const API_URL = "";
+const API_URL = "https://azb-royal.lucajoelhrauda1.workers.dev";
 
 /* ---------- „Doppelt oder nichts“: Regeln ---------- */
-// Ein Dreh pro Bestellung, nur zwei Ergebnisse: gratis, sonst doppelter Preis.
+// Ein Dreh pro Bestellung, nur zwei Ergebnisse: 1 zu 70 gratis, sonst doppelter Preis.
 // Gilt für die Gesamtsumme (Ware + Pfand).
 const FREE_CHANCE = 1 / 70;   // alles andere ist doppelt
 const MODES = ["normal", "double", "free"];
