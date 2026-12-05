@@ -25,7 +25,7 @@
 <style>
 /* ============================================================
    Arbeitszeitbetrug Royal – Stylesheet
-   Aufbau: Grundlagen · Kopf · Chips · Karten/Produkte · Jackpot
+   Aufbau: Grundlagen · Kopf · Chips · Karten/Produkte · Hervorhebung
            · Bon/Formular · Slot-Maschine · Warenkorb-Leiste
    ============================================================ */
 :root{
@@ -155,24 +155,24 @@ textarea:focus,input[type=text]:focus{border-color:#fff;outline:none;box-shadow:
 .item .nm+.pr+.sold{margin-top:8px}
 .qty output{display:inline-block;min-width:18px;text-align:center;font-size:16px;font-weight:700;color:#fff;text-shadow:var(--glow-strong)}
 
-/* ---------- Jackpot & Special ---------- */
-.item.jackpot{isolation:isolate;padding-top:22px;border:3px solid var(--gold);background:radial-gradient(ellipse at 50% 25%,#2a1d05,#0d0d0d 75%);
+/* ---------- Hervorhebung (tag) ---------- */
+.item.tagged{isolation:isolate;padding-top:22px;border:3px solid var(--gold);background:radial-gradient(ellipse at 50% 25%,#2a1d05,#0d0d0d 75%);
   box-shadow:0 0 14px rgba(255,200,70,.7),0 0 30px rgba(255,180,40,.35),inset 0 0 14px rgba(255,200,70,.25)}
-.item.jackpot::after{content:"";position:absolute;inset:-3px;z-index:-1;border-radius:10px;pointer-events:none;opacity:0;
+.item.tagged::after{content:"";position:absolute;inset:-3px;z-index:-1;border-radius:10px;pointer-events:none;opacity:0;
   box-shadow:0 0 24px rgba(255,225,120,1),0 0 52px rgba(255,190,50,.65),inset 0 0 22px rgba(255,210,90,.45);
   animation:pulse 1.8s ease-in-out infinite}
-.item.jackpot .media{padding-top:10px}
-.item.jackpot .thumb,.item.jackpot .thumb-badge{box-shadow:0 0 0 3px #ffd25a,0 0 16px 5px rgba(255,210,90,.8),0 0 34px 10px rgba(255,185,40,.4)}
-.item.jackpot .media::after{top:10px;animation-duration:1.8s;animation-delay:0s;
+.item.tagged .media{padding-top:10px}
+.item.tagged .thumb,.item.tagged .thumb-badge{box-shadow:0 0 0 3px #ffd25a,0 0 16px 5px rgba(255,210,90,.8),0 0 34px 10px rgba(255,185,40,.4)}
+.item.tagged .media::after{top:10px;animation-duration:1.8s;animation-delay:0s;
   box-shadow:0 0 0 3px #fff3c4,0 0 28px 10px rgba(255,230,130,1),0 0 56px 18px rgba(255,190,50,.7)}
-.jp{position:absolute;top:-16px;left:50%;transform:translateX(-50%);z-index:3;width:88%;text-align:center}
-.jp svg{width:26px;margin:0 auto -4px;color:var(--gold);filter:drop-shadow(0 0 6px #ffd25a) drop-shadow(0 0 14px #ffb82e)}
-.jp span{display:block;padding:2px 0;border:2px solid var(--gold);border-radius:6px 6px 14px 14px;
+.tg{position:absolute;top:-16px;left:50%;transform:translateX(-50%);z-index:3;width:88%;text-align:center}
+.tg svg{width:26px;margin:0 auto -4px;color:var(--gold);filter:drop-shadow(0 0 6px #ffd25a) drop-shadow(0 0 14px #ffb82e)}
+.tg span{display:block;padding:2px 0;border:2px solid var(--gold);border-radius:6px 6px 14px 14px;
   background:linear-gradient(180deg,#5a3d05,#1c1202);font-family:var(--disp);font-weight:700;font-size:clamp(10px,3.5vw,14px);letter-spacing:clamp(1px,.65vw,2.5px);white-space:nowrap;color:#ffe9a0;
-  text-shadow:0 0 6px #ffd25a,0 0 14px #ffb82e,0 0 28px #ffa500;box-shadow:0 0 12px rgba(255,200,70,.9);animation:jptext 1.8s ease-in-out infinite}
-.item.jackpot .nm{color:#ffe9a0;font-weight:800;text-shadow:0 0 8px #ffd25a,0 0 20px #ffb82e}
-.item.jackpot .pr{color:var(--goldhi);text-shadow:0 0 8px #ffd25a,0 0 22px #ffb82e}
-.item.jackpot .note{color:#ffe9a0;text-shadow:0 0 8px rgba(255,210,90,.8)}
+  text-shadow:0 0 6px #ffd25a,0 0 14px #ffb82e,0 0 28px #ffa500;box-shadow:0 0 12px rgba(255,200,70,.9);animation:tgtext 1.8s ease-in-out infinite}
+.item.tagged .nm{color:#ffe9a0;font-weight:800;text-shadow:0 0 8px #ffd25a,0 0 20px #ffb82e}
+.item.tagged .pr{color:var(--goldhi);text-shadow:0 0 8px #ffd25a,0 0 22px #ffb82e}
+.item.tagged .note{color:#ffe9a0;text-shadow:0 0 8px rgba(255,210,90,.8)}
 
 /* ---------- Buttons ---------- */
 .btn{display:block;width:100%;text-align:center;text-decoration:none;padding:14px;border-radius:12px;border:1.5px solid #d8d8d8;
@@ -186,7 +186,6 @@ textarea:focus,input[type=text]:focus{border-color:#fff;outline:none;box-shadow:
 .btn.pay{margin-top:10px}
 .btn.again{margin:0 6px 14px;width:calc(100% - 12px)}
 .btn.warn{border-color:var(--err);color:var(--err);text-shadow:0 0 8px currentColor}
-#reset{margin-top:14px}
 .msg{margin:10px 0 0;font-size:14px;font-weight:600;color:#fff;min-height:20px;text-shadow:var(--glow-text)}
 .msg.ok{color:var(--ok);text-shadow:0 0 8px currentColor}
 .msg.err{color:var(--err);text-shadow:0 0 8px currentColor}
@@ -220,9 +219,9 @@ textarea:focus,input[type=text]:focus{border-color:#fff;outline:none;box-shadow:
 .spinning .lever::after{animation:pull .55s ease-in-out}
 .spinning .lever::before{animation:ballpull .55s ease-in-out}
 .slothint{text-align:center;font-family:var(--disp);font-size:12px;letter-spacing:1px;color:#fff;margin:4px 0 6px;min-height:18px;text-shadow:var(--glow-text)}
-.slotm.win .slot{animation:winglow .5s ease-in-out infinite alternate}
-.slotm.lose .slot{opacity:.9}
-.slotm.clown .slot{border-color:#fff;animation:wobble .35s ease-in-out 4}
+.slotm.free .slot{animation:winglow .5s ease-in-out infinite alternate}
+.slotm.dbl .slot{border-color:#fff;box-shadow:0 0 12px rgba(255,255,255,.55)}
+.slotm.norm .slot{opacity:.9}
 
 /* ---------- Warenkorb-Leiste (unten, erscheint sobald etwas gewählt ist) ---------- */
 .cartbar{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:40;width:calc(100% - 24px);max-width:560px;
@@ -238,13 +237,12 @@ textarea:focus,input[type=text]:focus{border-color:#fff;outline:none;box-shadow:
 @keyframes pulse{0%,100%{opacity:0}50%{opacity:1}}
 @keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.4)}100%{transform:scale(1)}}
 .qty output.bump{animation:bump .25s ease-out}
-@keyframes jptext{0%,100%{text-shadow:0 0 6px #ffd25a,0 0 14px #ffb82e,0 0 28px #ffa500}50%{text-shadow:0 0 8px #fff,0 0 20px #ffd25a,0 0 40px #ffb82e,0 0 60px #ffa500}}
+@keyframes tgtext{0%,100%{text-shadow:0 0 6px #ffd25a,0 0 14px #ffb82e,0 0 28px #ffa500}50%{text-shadow:0 0 8px #fff,0 0 20px #ffd25a,0 0 40px #ffb82e,0 0 60px #ffa500}}
 @keyframes reelblur{0%,100%{transform:translateY(-9px);filter:blur(1.5px)}50%{transform:translateY(9px);filter:blur(1.5px)}}
 @keyframes reelpop{0%{transform:translateY(-14px)}60%{transform:translateY(4px)}100%{transform:none}}
 @keyframes pull{0%,100%{transform:scaleY(1)}45%{transform:scaleY(.5)}}
 @keyframes ballpull{0%,100%{transform:translateY(0)}45%{transform:translateY(30px)}}
 @keyframes winglow{from{border-color:#262626}to{border-color:#e4e4e4}}
-@keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
 
 @media (max-width:389px){.qty button{width:26px;height:26px;font-size:17px}.qty output{min-width:14px}}
 @media (max-width:339px){.qty button{width:22px;height:22px;font-size:15px}.qty output{min-width:12px;font-size:15px}.nm{font-size:12px}}
@@ -261,20 +259,20 @@ textarea:focus,input[type=text]:focus{border-color:#fff;outline:none;box-shadow:
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
-/* ---------- Special (eisweiß) neben Jackpot (gold) ---------- */
-.item.jackpot.special{border-color:#cfe8ff;background:radial-gradient(ellipse at 50% 25%,#0c1a2a,#0d0d0d 75%);
+/* ---------- Special (eisweiß) neben der goldenen Standard-Hervorhebung ---------- */
+.item.tagged.special{border-color:#cfe8ff;background:radial-gradient(ellipse at 50% 25%,#0c1a2a,#0d0d0d 75%);
   box-shadow:0 0 14px rgba(190,225,255,.7),0 0 30px rgba(150,200,255,.35),inset 0 0 14px rgba(190,225,255,.25)}
-.item.jackpot.special.has{border-color:#fff}
-.item.jackpot.special::after{box-shadow:0 0 24px rgba(220,240,255,1),0 0 52px rgba(150,200,255,.65),inset 0 0 22px rgba(190,225,255,.45)}
-.item.jackpot.special .thumb,.item.jackpot.special .thumb-badge{box-shadow:0 0 0 3px #cfe8ff,0 0 16px 5px rgba(190,225,255,.8),0 0 34px 10px rgba(150,200,255,.4)}
-.item.jackpot.special .media::after{box-shadow:0 0 0 3px #fff,0 0 28px 10px rgba(220,240,255,1),0 0 56px 18px rgba(150,200,255,.7)}
-.item.jackpot.special .jp svg{color:#cfe8ff;filter:drop-shadow(0 0 6px #cfe8ff) drop-shadow(0 0 14px #8fc4ff)}
-.item.jackpot.special .jp span{border-color:#cfe8ff;background:linear-gradient(180deg,#183050,#08121f);color:#fff;
+.item.tagged.special.has{border-color:#fff}
+.item.tagged.special::after{box-shadow:0 0 24px rgba(220,240,255,1),0 0 52px rgba(150,200,255,.65),inset 0 0 22px rgba(190,225,255,.45)}
+.item.tagged.special .thumb,.item.tagged.special .thumb-badge{box-shadow:0 0 0 3px #cfe8ff,0 0 16px 5px rgba(190,225,255,.8),0 0 34px 10px rgba(150,200,255,.4)}
+.item.tagged.special .media::after{box-shadow:0 0 0 3px #fff,0 0 28px 10px rgba(220,240,255,1),0 0 56px 18px rgba(150,200,255,.7)}
+.item.tagged.special .tg svg{color:#cfe8ff;filter:drop-shadow(0 0 6px #cfe8ff) drop-shadow(0 0 14px #8fc4ff)}
+.item.tagged.special .tg span{border-color:#cfe8ff;background:linear-gradient(180deg,#183050,#08121f);color:#fff;
   text-shadow:0 0 6px #cfe8ff,0 0 14px #8fc4ff,0 0 28px #5aa8ff;box-shadow:0 0 12px rgba(190,225,255,.9)}
-.item.jackpot.special .nm,.item.jackpot.special .note{color:#e8f4ff;text-shadow:0 0 8px #cfe8ff,0 0 20px #8fc4ff}
-.item.jackpot.special .pr{color:#fff;text-shadow:0 0 8px #cfe8ff,0 0 22px #8fc4ff}
+.item.tagged.special .nm,.item.tagged.special .note{color:#e8f4ff;text-shadow:0 0 8px #cfe8ff,0 0 20px #8fc4ff}
+.item.tagged.special .pr{color:#fff;text-shadow:0 0 8px #cfe8ff,0 0 22px #8fc4ff}
 
-/* ---------- Zähler, Ton-Schalter, Konfetti ---------- */
+/* ---------- Zähler, Konfetti ---------- */
 .slotmeta{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;font-family:var(--disp);font-size:11px;letter-spacing:1px;
   color:#fff;margin:0 0 8px;text-shadow:var(--glow-text)}
 #confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
@@ -291,6 +289,27 @@ textarea:focus,input[type=text]:focus{border-color:#fff;outline:none;box-shadow:
 .favfilter.on{border-color:#fff;background:var(--surf2);box-shadow:0 0 10px rgba(255,255,255,.4)}
 .closed{margin:10px 6px 0;padding:10px 14px;text-align:center;font-weight:700;border:1.5px solid #ff9a9a;border-radius:12px;color:#ffb0b0;
   text-shadow:0 0 8px rgba(255,120,120,.7)}
+/* ---------- Doppelt oder nichts & Prüfansicht ---------- */
+.dn{display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;margin:0 0 14px;padding:12px 14px;border-radius:14px;
+  background:var(--surf2);border:2px solid #3a3a3a;color:#fff;font-family:var(--disp);text-align:center;cursor:pointer;
+  text-shadow:var(--glow-text);transition:border-color .2s,box-shadow .2s}
+.dn-t{font-weight:700;font-size:16px;letter-spacing:1.2px;text-transform:uppercase}
+.dn-s{font-size:11px;letter-spacing:.6px}
+.dn-st{margin-top:4px;padding:2px 12px;border-radius:999px;border:1.5px solid #555;font-size:11px;font-weight:700;letter-spacing:1px}
+.dn[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 12px rgba(255,255,255,.55),inset 0 0 12px rgba(255,255,255,.12)}
+.dn[aria-pressed="true"] .dn-st{background:#d8d8d8;color:#000;border-color:#d8d8d8;text-shadow:none}
+.dn:disabled{opacity:.65;cursor:default}
+.dnlock{margin:-4px 0 12px;text-align:center;font-size:12px;font-family:var(--disp);letter-spacing:.6px;color:#fff;text-shadow:var(--glow-text)}
+.card .slotwrap{margin-top:14px}
+.btn[aria-disabled="true"]{opacity:.6;pointer-events:none}
+.verify .sub{margin:0 0 10px;text-align:left}
+.vres{margin-top:12px;padding:12px 14px;border-radius:12px;border:2px solid #3a3a3a;font-size:14px;font-weight:600;line-height:1.45}
+.vres:empty{display:none}
+.vres b{display:block;font-size:18px;margin-bottom:4px}
+.vres.ok{border-color:var(--ok);color:var(--ok);text-shadow:0 0 8px currentColor}
+.vres.err{border-color:var(--err);color:var(--err);text-shadow:0 0 8px currentColor}
+body.vmode main>:not(header):not(#verify){display:none!important}
+body.vmode .cartbar{display:none}
 </style>
 </head>
 <body>
@@ -308,13 +327,17 @@ textarea:focus,input[type=text]:focus{border-color:#fff;outline:none;box-shadow:
 <p class="sub">Name eintragen, Mengen wählen, dann per WhatsApp abschicken.</p>
 </header>
 
+<section class="card verify" id="verify" hidden aria-label="Bestellung prüfen">
+<div class="name-label">🔐 Bestellung prüfen</div>
+<p class="sub">WhatsApp-Nachricht komplett kopieren und hier einfügen. Die Seite prüft, ob Bestellung und Ergebnis unverändert von der Seite stammen.</p>
+<textarea id="vtext" rows="9" placeholder="Nachricht hier einfügen …" aria-label="WhatsApp-Nachricht" autocomplete="off"></textarea>
+<button type="button" class="btn alt" id="vpaste">📋 Aus Zwischenablage einfügen</button>
+<div class="vres" id="vres" role="status" aria-live="polite"></div>
+<a class="btn alt" href="#">← Zurück zum Shop</a>
+</section>
+
 <p class="closed" id="closed" role="status" hidden></p>
 
-<section class="slotwrap" aria-label="Slot-Maschine">
-<div class="slotm"><div class="slot" aria-hidden="true"><div class="reel">🥐</div><div class="reel">👑</div><div class="reel">🥐</div></div><button type="button" class="lever" id="lever" aria-label="Hebel ziehen"></button></div>
-<div class="slothint" id="slothint" role="status" aria-live="polite">👆 Zieh am Hebel!</div>
-<div class="slotmeta"><span id="losses">Verlorene Spins: 0</span></div>
-</section>
 
 <div class="toolbar">
 <input type="search" id="q" placeholder="🔍 Produkt suchen …" aria-label="Produkt suchen" autocomplete="off" enterkeyhint="search">
@@ -338,7 +361,7 @@ textarea:focus,input[type=text]:focus{border-color:#fff;outline:none;box-shadow:
 const PHONE = "4917656998961";
 const PFAND = 25;
 const MAX_QTY = 99;
-const ORDER_DEADLINE = "11:30";   // Bestellschluss, z. B. "09:30" ("" = kein Bestellschluss)
+const ORDER_DEADLINE = "";        // Bestellschluss, z. B. "09:30" ("" = kein Bestellschluss)
 
 /* ============================================================
    PRODUKTLISTE – hier kannst du alles anpassen (eine Zeile = ein Produkt)
@@ -349,7 +372,7 @@ const ORDER_DEADLINE = "11:30";   // Bestellschluss, z. B. "09:30" ("" = kein Be
    d     = Pfand: 0 = nein, 1 = eine Pfandeinheit (0,25 €), 7 = sieben usw.
    note  = Zusatztext für dieses Produkt, z. B. "nur Zero" oder "solange der Vorrat reicht".
            Steht nur auf der Karte, nicht in der WhatsApp-Nachricht. Leer lassen ("") = nichts.
-   tag   = (optional) Banner über der Karte, z. B. tag: "JACKPOT" oder tag: "SPECIAL".
+   tag   = (optional) Banner über der Karte, z. B. tag: "SPECIAL" oder "JACKPOT" (beide im eisweißen Special-Look).
            Die Karte wird dann golden hervorgehoben. Nicht eintragen = normale Karte.
    out   = (optional) out: true → Karte ausgegraut mit "Ausverkauft", nicht bestellbar.
    ============================================================ */
@@ -381,9 +404,9 @@ const ITEMS = [
 { id: "mitte", cat: "Getränke", n: "Affenpisse mitte (0,33 l)", p: 50, d: 1, emoji: "🥤", note: "Proletariergesöff" },
 { id: "klein", cat: "Getränke", n: "Affenpisse klein (0,25 l)", p: 40, d: 1, emoji: "🥤", note: "Proletariergesöff" },
 
-{ id: "druckbetankung", cat: "Bundels", n: "Druckbetankung Affenpisse groß (0,5 l) x Rachmaniov", p: 250, d: 1, emoji: "🍾", note: "Spaßgetränke auch mal um 11uhr morgens", tag: "JACKPOT" },
+{ id: "druckbetankung", cat: "Bundels", n: "Druckbetankung Affenpisse groß (0,5 l) x Rachmaniov", p: 250, d: 1, emoji: "🍾", note: "Spaßgetränke auch mal um 11uhr morgens" },
 { id: "proletarier", cat: "Bundels", n: "Proletarierfrühstück", p: 120, d: 1, emoji: "🍫", note: "Schoko-Croissant + Kong Strong klein (0,25 l)", tag: "SPECIAL" },
-{ id: "freitag", cat: "Bundels", n: "Freitagsvorglüh-Angebot", p: 1500, d: 7, emoji: "🍾", note: "1 Flasche Vodka (0,7 l) + 7× Affenpisse groß (0,5 l)" }
+{ id: "freitag", cat: "Bundels", n: "Freitagsvorglüh-Angebot", p: 1500, d: 7, emoji: "🍾", note: "1 Flasche Vodka (0,7 l) + 7× Affenpisse groß (0,5 l)", tag: "JACKPOT" }
 ];
 
 /* ---------- Helfer ---------- */
@@ -396,6 +419,134 @@ const slug = c => "c-" + c.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLo
 const BYID = Object.fromEntries(ITEMS.map(i => [i.id, i]));
 const norm = t => String(t).replace(/ß/g, "ss").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const newNo = () => String(1000 + Math.floor(Math.random() * 9000));
+
+/* ---------- „Doppelt oder nichts“: Regeln ---------- */
+// Ein Dreh pro Bestellung, nur zwei Ergebnisse: 1 zu 70 gratis, sonst doppelter Preis.
+// Gilt für die Gesamtsumme (Ware + Pfand).
+const FREE_CHANCE = 1 / 70;   // alles andere ist doppelt
+const MODES = ["normal", "double", "free"];
+const FACTOR = { normal: 1, double: 2, free: 0 };
+const MODE_TXT = { normal: "😌 NORMALPREIS (×1)", double: "💸 DOPPELTER PREIS (×2)", free: "🎁 GRATIS (×0)" };
+const SYM = ["🥐", "🍪", "🍒", "7️⃣", "🥨", "👑", "🍀", "🎁", "💸"];
+const rnd = () => { try { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 4294967296; } catch (e) { return Math.random(); } };
+const pick = () => SYM[Math.floor(rnd() * SYM.length)];
+function drawMode() { return rnd() < FREE_CHANCE ? "free" : "double"; }
+// 3× 🎁 = gratis, 3× 💸 = doppelt; bei Normalpreis nie drei gleiche
+function reelsFor(mode) {
+  if (mode === "free") return ["🎁", "🎁", "🎁"];
+  if (mode === "double") return ["💸", "💸", "💸"];
+  const r = [pick(), pick(), pick()];
+  if (r[0] === r[1] && r[1] === r[2]) r[2] = SYM[(SYM.indexOf(r[2]) + 1 + Math.floor(rnd() * (SYM.length - 1))) % SYM.length];
+  return r;
+}
+const SPIN_KEY = "azbr-spins";
+let spinCount = 0;
+try { spinCount = Math.max(0, parseInt(localStorage.getItem(SPIN_KEY) || "0", 10) || 0); } catch (e) {}
+let spinning = false;
+
+/* ---------- Prüfcode ----------
+   Jede WhatsApp-Nachricht endet mit einem Prüfcode, der aus Bon-Nr., Name, Artikeln, Ergebnis, Summe, Dreh-Nr. und Uhrzeit berechnet wird.
+   Ändert jemand in der Nachricht etwas, passt der Code nicht mehr. Prüfen: Seite mit #pruefen öffnen und die Nachricht einfügen.
+   WICHTIG: Trag hier einen eigenen geheimen Text ein. Wird er geändert, passen ältere Nachrichten nicht mehr.
+   Grenze: Der Schlüssel steht im Seitenquelltext. Das stoppt Änderungen am Nachrichtentext, aber keine Fälschung durch Leute,
+   die den Code lesen und nachbauen. Dafür bräuchte es einen kleinen Server, der den Dreh macht und signiert. */
+const VERIFY_KEY = "azbr-Kq7Vx2-Ld93-Pw4z-Rt81";
+function sha256hex(str) {
+  const m = new TextEncoder().encode(str);
+  const K = new Uint32Array(64), H = new Uint32Array(8);
+  for (let n = 2, c = 0; c < 64; n++) {
+    let prime = true;
+    for (let d = 2; d * d <= n; d++) if (n % d === 0) { prime = false; break; }
+    if (!prime) continue;
+    if (c < 8) H[c] = Math.floor((Math.sqrt(n) % 1) * 4294967296);
+    K[c++] = Math.floor((Math.cbrt(n) % 1) * 4294967296);
+  }
+  const len = m.length, buf = new Uint8Array(((len + 9 + 63) >> 6) << 6);
+  buf.set(m); buf[len] = 0x80;
+  const bits = len * 8, dv = new DataView(buf.buffer);
+  dv.setUint32(buf.length - 8, Math.floor(bits / 4294967296)); dv.setUint32(buf.length - 4, bits >>> 0);
+  const rr = (x, n) => (x >>> n) | (x << (32 - n)), W = new Uint32Array(64);
+  for (let o = 0; o < buf.length; o += 64) {
+    for (let i = 0; i < 16; i++) W[i] = dv.getUint32(o + i * 4);
+    for (let i = 16; i < 64; i++) {
+      const a = W[i - 15], b = W[i - 2];
+      W[i] = W[i - 16] + (rr(a, 7) ^ rr(a, 18) ^ (a >>> 3)) + W[i - 7] + (rr(b, 17) ^ rr(b, 19) ^ (b >>> 10));
+    }
+    let [a, b, c, d, e, f, g, h] = H;
+    for (let i = 0; i < 64; i++) {
+      const t1 = (h + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + W[i]) | 0;
+      const t2 = ((rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+    }
+    H[0] += a; H[1] += b; H[2] += c; H[3] += d; H[4] += e; H[5] += f; H[6] += g; H[7] += h;
+  }
+  return [...H].map(x => x.toString(16).padStart(8, "0")).join("");
+}
+const canon = o => ["v1", o.no, o.name, o.items.map(([id, q]) => id + "x" + q).join(","), o.mode, o.total, o.spin, o.stamp].join("|");
+const sign = o => { const h = sha256hex(VERIFY_KEY + "\n" + canon(o)).slice(0, 12).toUpperCase(); return h.slice(0, 4) + "-" + h.slice(4, 8) + "-" + h.slice(8, 12); };
+const baseOf = items => items.reduce((a, [id, q]) => { const i = BYID[id]; return a + q * (i.p + (i.d ? PFAND * i.d : 0)); }, 0);
+
+// Liest eine WhatsApp-Nachricht der Seite wieder ein (Anmerkungszeilen mit 📝 werden nie als Daten gelesen)
+function parseOrder(txt) {
+  const Ls = txt.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  const first = re => { for (const l of Ls) { if (l.startsWith("📝")) continue; const m = re.exec(l); if (m) return m; } return null; };
+  const no = first(/Bon-Nr\.\s*(\d{4})\b/), nm = first(/Spieler:\s*(.+)$/), st = first(/^🕒\s*(.+)$/);
+  const tt = first(/Gesamteinsatz:.*?(\d{1,3}(?:\.\d{3})*|\d+),(\d{2})\s*€/);
+  if (!no || !nm || !st || !tt) return null;
+  const items = []; let unknown = false;
+  Ls.forEach(l => {
+    const m = /^🃏\s*(\d+)×\s+(.+)$/.exec(l); if (!m) return;
+    const it = ITEMS.find(i => i.n === m[2].trim());
+    if (it) items.push([it.id, Number(m[1])]); else unknown = true;
+  });
+  if (!items.length) return null;
+  items.sort((a, b) => ITEMS.indexOf(BYID[a[0]]) - ITEMS.indexOf(BYID[b[0]]));
+  const sl = Ls.find(l => !l.startsWith("📝") && /Doppelt oder nichts/.test(l) && /Spin Nr\.\s*\d+/.test(l));
+  let mode = "-", spin = 0;
+  if (sl) {
+    spin = Number(/Spin Nr\.\s*(\d+)/.exec(sl)[1]);
+    mode = /GRATIS/.test(sl) ? "free" : /DOPPELTER PREIS/.test(sl) ? "double" : /NORMALPREIS/.test(sl) ? "normal" : "?";
+  }
+  return { no: no[1], name: nm[1].trim().replace(/\s+/g, " "), stamp: st[1].trim().replace(/\s+/g, " "), items, mode, spin,
+    total: Number(tt[1].replace(/\./g, "")) * 100 + Number(tt[2]), unknown };
+}
+function verifyMsg(txt) {
+  const cm = [...txt.matchAll(/Prüfcode:\s*([0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4})/gi)].pop();
+  if (!cm) return { st: "nocode" };
+  const p = parseOrder(txt);
+  if (!p) return { st: "unreadable" };
+  if (p.unknown || p.mode === "?") return { st: "bad", p };
+  const claimed = cm[1].toUpperCase();
+  if (sign(p) === claimed) return { st: "ok", p };
+  // Was stand laut Prüfcode ursprünglich drin?
+  const base = baseOf(p.items);
+  const alts = [{ mode: "-", spin: 0, f: 1 }, { mode: "normal", spin: p.spin, f: 1 }, { mode: "double", spin: p.spin, f: 2 }, { mode: "free", spin: p.spin, f: 0 }];
+  const orig = alts.find(a => sign(Object.assign({}, p, { mode: a.mode, spin: a.spin, total: base * a.f })) === claimed);
+  return { st: "bad", p, orig: orig ? { mode: orig.mode, total: base * orig.f } : null };
+}
+const modeLbl = m => m === "-" ? "kein Dreh (normale Bestellung)" : MODE_TXT[m] || "unlesbar";
+function runVerify() {
+  const box = $("#vres"), txt = $("#vtext").value.trim();
+  if (!txt) { box.className = "vres"; box.innerHTML = ""; return; }
+  const r = verifyMsg(txt);
+  let cls = "vres err", h;
+  if (r.st === "nocode") h = "<b>⚠️ Kein Prüfcode</b>Die Nachricht hat keinen gültigen Prüfcode. Sie stammt nicht unverändert von der Seite, oder die Zeile wurde gelöscht.";
+  else if (r.st === "unreadable") h = "<b>⚠️ Nicht lesbar</b>Die Nachricht passt nicht zum Format der Seite. Sie wurde verändert oder nicht komplett kopiert.";
+  else if (r.st === "bad") {
+    h = "<b>⚠️ MANIPULIERT</b>Der Prüfcode passt nicht zum Inhalt der Nachricht.";
+    if (r.orig) h += "<br>Laut Prüfcode lautete das Ergebnis ursprünglich: " + esc(modeLbl(r.orig.mode)) + ", Summe " + esc(eur(r.orig.total))
+      + ".<br>In der Nachricht steht: " + esc(modeLbl(r.p.mode)) + ", Summe " + esc(eur(r.p.total)) + ".";
+    else h += "<br>Geändert wurde etwas anderes, z. B. Artikel, Name, Bon-Nr., Uhrzeit oder Summe.";
+    if (r.p && r.p.unknown) h += "<br>Außerdem steht ein unbekannter Artikel drin.";
+  } else {
+    cls = "vres ok"; const p = r.p;
+    h = "<b>✅ ECHT</b>Die Nachricht stammt unverändert von der Seite.<br>Bon-Nr. " + esc(p.no) + " · " + esc(p.name) + " · " + esc(p.stamp)
+      + "<br>Ergebnis: " + esc(modeLbl(p.mode)) + (p.spin ? " · Dreh Nr. " + p.spin : "") + " · Summe " + esc(eur(p.total));
+    const d = /^(\d{2})\.(\d{2})\.(\d{4})/.exec(p.stamp), n = new Date();
+    if (d && (+d[1] !== n.getDate() || +d[2] !== n.getMonth() + 1 || +d[3] !== n.getFullYear())) h += "<br>⚠️ Die Nachricht ist nicht von heute.";
+  }
+  box.className = cls; box.innerHTML = h;
+}
 
 /* ---------- Speicher (alles in try/catch: Privat-Modus & Co. dürfen nichts kaputt machen) ---------- */
 const NAME_KEY = "bakeryroyale-name";   /* interne Schlüssel bewusst unverändert, damit gemerkte Namen erhalten bleiben */
@@ -420,27 +571,67 @@ function loadFav() {
 }
 function saveFav() { try { localStorage.setItem(FAV_KEY, JSON.stringify(draft.fav)); } catch (e) {} }
 /* Warenkorb bleibt bei Neuladen erhalten (nur solange der Tab offen ist) */
-function loadDraft() {
-  const d = { q: {}, note: "", no: newNo(), clowns: 0 };
+/* ---------- Tageslimit: 1 Bestellung pro Tag ----------
+   Gemerkt wird, ob heute schon gedreht oder bestellt wurde (localStorage + Cookie, gilt bis Mitternacht der Gerätezeit).
+   Der gedrehte Stand (Warenkorb + Ergebnis) kommt auch in einem neuen Tab zurück, so lässt sich nicht neu würfeln.
+   Grenze: Wer Website-Daten löscht, ein anderes Gerät oder ein Privatfenster nutzt oder die Uhr verstellt, umgeht das.
+   Wasserdicht geht das nur mit einem Server. */
+const DAY_KEY = "azbr-day";
+const todayKey = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+function loadDay() {
+  const day = { d: todayKey(), sent: false, msg: "", draft: null };
+  const raw = [];
+  try { raw.push(JSON.parse(localStorage.getItem(DAY_KEY) || "null")); } catch (e) {}
+  try { const m = document.cookie.match(/(?:^|; )azbr_day=([^;]*)/); if (m) raw.push(JSON.parse(decodeURIComponent(m[1]))); } catch (e) {}
+  raw.forEach(x => {
+    if (!x || typeof x !== "object" || x.d !== day.d) return;
+    if (x.sent === true) { day.sent = true; if (typeof x.msg === "string" && x.msg && !day.msg) day.msg = x.msg; }
+    if (x.draft && typeof x.draft === "object" && !day.draft) day.draft = x.draft;
+  });
+  return day;
+}
+function saveDay() {
+  try { localStorage.setItem(DAY_KEY, JSON.stringify(day)); } catch (e) {}
   try {
-    const r = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || "null");
+    const end = new Date(); end.setHours(24, 0, 0, 0);
+    document.cookie = "azbr_day=" + encodeURIComponent(JSON.stringify({ d: day.d, sent: day.sent, draft: day.draft })) + "; expires=" + end.toUTCString() + "; path=/; SameSite=Lax";
+  } catch (e) {}
+}
+const copyDraft = () => JSON.parse(JSON.stringify({ q: draft.q, note: draft.note, no: draft.no, dn: draft.dn, spin: draft.spin }));
+
+function parseDraft(r) {
+  const d = { q: {}, note: "", no: newNo(), dn: false, spin: null };
+  try {
     if (r && typeof r === "object") {
       ITEMS.forEach(i => { const n = Number(r.q && r.q[i.id]); if (!i.out && Number.isInteger(n) && n > 0) d.q[i.id] = Math.min(n, MAX_QTY); });
       if (typeof r.note === "string") d.note = r.note.slice(0, 200);
       if (/^\d{4}$/.test(String(r.no))) d.no = String(r.no);
-      const c = Number(r.clowns); if (Number.isInteger(c) && c > 0) d.clowns = Math.min(c, 99);
+      d.dn = r.dn === true;
+      const sp = r.spin;
+      if (sp && MODES.includes(sp.mode) && Number.isInteger(sp.no) && sp.no > 0) {
+        const ok = Array.isArray(sp.reels) && sp.reels.length === 3 && sp.reels.every(x => SYM.includes(x));
+        d.spin = { mode: sp.mode, no: sp.no, reels: ok ? sp.reels : reelsFor(sp.mode) };
+        d.dn = true;
+      }
     }
   } catch (e) {}
   return d;
 }
+function loadDraft() {
+  let r = null;
+  try { r = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || "null"); } catch (e) {}
+  const dd = loadDay().draft;
+  return parseDraft(dd || r);     // heute schon gedreht oder bestellt: dieser Stand gilt, auch in einem neuen Tab
+}
 function saveDraft() {
-  try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ q: draft.q, note: draft.note, no: draft.no, clowns: draft.clowns })); } catch (e) {}
+  try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ q: draft.q, note: draft.note, no: draft.no, dn: draft.dn, spin: draft.spin })); } catch (e) {}
 }
 
 const saved = loadDraft();
-const draft = { name: loadName(), q: saved.q, note: saved.note, no: saved.no, clowns: saved.clowns, fav: loadFav() };
+const draft = { name: loadName(), q: saved.q, note: saved.note, no: saved.no, dn: saved.dn, spin: saved.spin, fav: loadFav() };
 let status = { t: "", c: "" };
 let lastOrder = loadLast();
+let day = loadDay();
 
 /* ---------- Rechnen ---------- */
 function sums() {
@@ -451,34 +642,38 @@ function sums() {
     ware += q * i.p;
     if (i.d) pfand += q * PFAND * i.d;
   });
-  const clown = (draft.clowns || 0) * CLOWN_FEE;
-  return { ware, pfand, clown, count, base: ware + pfand, total: ware + pfand + clown };
+  const base = ware + pfand;
+  // Das Ergebnis zählt erst, wenn die Walzen stehen (kein Vorab-Spoiler während des Drehens)
+  const factor = draft.spin && !spinning ? FACTOR[draft.spin.mode] : 1;
+  return { ware, pfand, count, base, factor, total: base * factor };
 }
 
+const pad2 = n => String(n).padStart(2, "0");
+function stampNow() { const d = new Date(); return pad2(d.getDate()) + "." + pad2(d.getMonth() + 1) + "." + d.getFullYear() + ", " + pad2(d.getHours()) + ":" + pad2(d.getMinutes()); }
+
 function orderText() {
-  const s = sums();
-  const lines = ITEMS.filter(i => (draft.q[i.id] || 0) > 0).map(i => "🃏 " + draft.q[i.id] + "× " + i.n);
+  const s = sums(), sp = draft.spin;
+  const items = ITEMS.filter(i => (draft.q[i.id] || 0) > 0);
+  const name = (draft.name.trim() || "Ohne Name").replace(/\s+/g, " ");
+  const note = draft.note.trim().replace(/\s*[\r\n]+\s*/g, " ");   // Anmerkung bleibt einzeilig, kann also keine Ergebnis-Zeilen vortäuschen
+  const stamp = stampNow();
+  const code = sign({ no: draft.no, name, items: items.map(i => [i.id, draft.q[i.id]]), mode: sp ? sp.mode : "-", total: s.total, spin: sp ? sp.no : 0, stamp });
   return "🎰 ARBEITSZEITBETRUG ROYAL 🎰\n"
 + "🧾 Bon-Nr. " + draft.no + "\n"
-+ "👑 Spieler: " + (draft.name.trim() || "Ohne Name") + "\n\n"
-+ "🎲 Einsatz:\n" + lines.join("\n") + "\n\n"
-+ (s.clown ? "🤡 Clown-Aufschlag: " + eur(s.clown) + " (Pech gehabt)\n" : "")
-+ "💰 Gesamteinsatz: " + eur(s.total) + " (inkl. Pfand)\n"
-+ (draft.note.trim() ? "📝 Anmerkung: " + draft.note.trim() + "\n" : "")
-+ ((draft.q["druckbetankung"] || 0) > 0 ? "🎰 Jackpot bester Einkauf!" : "");
++ "👑 Spieler: " + name + "\n"
++ "🕒 " + stamp + "\n\n"
++ "🎲 Einsatz:\n" + items.map(i => "🃏 " + draft.q[i.id] + "× " + i.n).join("\n") + "\n\n"
++ (sp ? "🎰 Doppelt oder nichts · Spin Nr. " + sp.no + ": " + MODE_TXT[sp.mode] + "\n" : "")
++ "💰 Gesamteinsatz: " + eur(s.total) + (sp && sp.mode !== "normal" ? " (statt " + eur(s.base) + ", inkl. Pfand)" : " (inkl. Pfand)") + "\n"
++ (note ? "📝 Anmerkung: " + note + "\n" : "")
++ "🔐 Prüfcode: " + code;
 }
 
 const CROWN = '<svg viewBox="0 0 64 44" aria-hidden="true" fill="currentColor"><path d="M4 10l14 12L32 2l14 20L60 10l-6 28H10z"/><rect x="10" y="40" width="44" height="4" rx="2"/></svg>';
 const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2 0 3.6 1.1 5.4 3.1 1.8-2 3.4-3.1 5.4-3.1 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z" stroke-linejoin="round"/></svg>';
 
-/* ---------- Konfetti & Zähler ---------- */
-const LOSS_KEY = "azbr-losses";
+/* ---------- Konfetti ---------- */
 const reduceMotion = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
-const oneIn = p => "1 zu " + Math.round(1 / p).toLocaleString("de-DE");
-let losses = 0;
-try { losses = Math.max(0, parseInt(localStorage.getItem(LOSS_KEY) || "0", 10) || 0); } catch (e) {}
-function showMeta() { $("#losses").textContent = "Verlorene Spins: " + losses.toLocaleString("de-DE"); }
-function countLoss() { losses++; try { localStorage.setItem(LOSS_KEY, String(losses)); } catch (e) {} showMeta(); }
 function confetti(list, n) {
   if (reduceMotion) return;
   const box = $("#confetti");
@@ -494,63 +689,62 @@ function confetti(list, n) {
   }
 }
 
-/* ---------- Slot-Maschine ---------- */
-let spinning = false;
-const SYM = ["🥐", "🍪", "🍒", "7️⃣", "🥨", "👑", "🍀", "🤡"];
-const NOCLOWN = SYM.filter(x => x !== "🤡");
+/* ---------- Slot-Maschine (im Bestellfeld, dreht vor dem Senden) ---------- */
 const reelsEl = () => $$(".reel");
 const slotEl = () => $(".slotm");
 const hint = t => { const h = $("#slothint"); if (h) h.textContent = t; };
-// Alle drei Walzen zufällig. Clown (3× 🤡): Chance 1 zu 100.000 → 1 € Aufschlag.
-// Normaler Gewinn: Chance 1 zu 1.000.000.
-const CLOWN_CHANCE = 1 / 100000;
-const CLOWN_FEE = 100;   // Aufschlag in Cent (100 = 1 €)
-const WIN_CHANCE = 1 / 1000000;
-const pick = () => SYM[Math.floor(Math.random() * SYM.length)];
+const SLOT_CLS = { free: "free", double: "dbl", normal: "norm" };
 
-function spin() {
-  spinning = true;
-  $("#lever").setAttribute("aria-disabled", "true");
-  let result, clown = false;
-  if (Math.random() < CLOWN_CHANCE) {
-    result = ["🤡", "🤡", "🤡"];
-    clown = true;
-  } else if (Math.random() < WIN_CHANCE) {
-    const w = NOCLOWN[Math.floor(Math.random() * NOCLOWN.length)];
-    result = [w, w, w];
+function spinHint(mode, s) {
+  if (mode === "free") return "🎁 GRATIS! Deine Bestellung kostet nichts.";
+  if (mode === "double") return "💸 DOPPELTER PREIS! Du zahlst " + eur(s.total) + " statt " + eur(s.base) + ".";
+  return "😌 Weder doppelt noch gratis – du zahlst " + eur(s.total) + ".";
+}
+function renderSlot() {
+  const m = slotEl(), reels = reelsEl();
+  if (!m || !reels.length) return;
+  m.classList.remove("spinning", "free", "dbl", "norm");
+  if (draft.spin) {
+    reels.forEach((r, n) => { r.textContent = draft.spin.reels[n]; });
+    m.classList.add(SLOT_CLS[draft.spin.mode]);
+    hint(spinHint(draft.spin.mode, sums()));
   } else {
-    do { result = [pick(), pick(), pick()]; } while (result[0] === result[1] && result[1] === result[2]);
+    hint("Erst drehen – danach geht’s per WhatsApp raus.");
   }
-  const won = !clown && result[0] === result[1] && result[1] === result[2];
+  $("#spins").textContent = "Drehs bisher: " + spinCount.toLocaleString("de-DE");
+}
+
+function startSpin() {
+  if (spinning || !draft.dn) return;
+  adoptDay();
+  if (draft.spin || day.sent) { commit(); return; }   // heute schon gedreht oder bestellt
+  if (!check()) return;                       // Name, Artikel, Bestellschluss
+  const mode = drawMode(), reels = reelsFor(mode);
+  spinCount++;
+  try { localStorage.setItem(SPIN_KEY, String(spinCount)); } catch (e) {}
+  draft.spin = { mode, no: spinCount, reels };
+  day.draft = copyDraft(); saveDay();           // sofort gespeichert: Neuladen oder neuer Tab hilft nicht zum Neu-Würfeln
+  spinning = true;
+  status = { t: "", c: "" };
+  commit();                                   // sperrt den Warenkorb, Ergebnis bleibt bis zum Stopp verborgen
   const m = slotEl();
-  m.classList.remove("win", "lose", "clown");
   m.classList.add("spinning");
   reelsEl().forEach(r => r.classList.remove("stop"));
   hint("🎰 Walzen drehen …");
+  $("#slotwrap").scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" });
   const timers = [0, 1, 2].map(n => setInterval(() => {
     const r = reelsEl()[n]; if (r) r.textContent = pick();
   }, 70));
   [0, 1, 2].forEach(n => setTimeout(() => {
     clearInterval(timers[n]);
-    const r = reelsEl()[n]; if (r) { r.textContent = result[n]; r.classList.add("stop"); }
+    const r = reelsEl()[n]; if (r) { r.textContent = reels[n]; r.classList.add("stop"); }
   }, 800 + n * 600));
   setTimeout(() => {
     spinning = false;
-    $("#lever").removeAttribute("aria-disabled");
-    const mm = slotEl(); if (mm) { mm.classList.remove("spinning"); mm.classList.add(clown ? "clown" : won ? "win" : "lose"); }
-    if (clown) {
-      draft.clowns = (draft.clowns || 0) + 1;
-      status = { t: "🤡 Clown gezogen: " + eur(CLOWN_FEE) + " Aufschlag auf deine Bestellung!", c: "err" };
-      commit();
-      countLoss(); confetti(["🤡"], 28);
-      hint("🤡 CLOWN!!! " + oneIn(CLOWN_CHANCE) + " – " + eur(CLOWN_FEE) + " Aufschlag, Pech gehabt!");
-    } else if (won) {
-      confetti(["✨", "👑", "🪙"], 36);
-      hint("👑 JACKPOT!!! " + oneIn(WIN_CHANCE) + " – unglaublich!");
-    } else {
-      countLoss();
-      hint("😢 Leider verloren – nochmal ziehen!");
-    }
+    status = { t: "Ergebnis steht – jetzt per WhatsApp senden.", c: "ok" };
+    commit();                                 // zeigt Ergebnis und neue Summe
+    if (mode === "free") confetti(["🎁", "✨", "🪙"], 36);
+    else if (mode === "double") confetti(["💸"], 24);
   }, 800 + 2 * 600 + 400);
 }
 
@@ -579,8 +773,8 @@ function buildPage() {
       : '<div class="thumb-badge" aria-hidden="true">' + esc(i.emoji) + '</div>';
     const fav = !!draft.fav[i.id];
     const delay = "-" + ((n++ * 0.53) % 3.2).toFixed(2) + "s";
-    h += '<div class="item' + (i.tag ? ' jackpot' + (/special/i.test(i.tag) ? ' special' : '') : '') + (i.out ? ' soldout' : '') + '" data-id="' + esc(i.id) + '" style="--d:' + delay + '">'
-      + (i.tag ? '<div class="jp">' + CROWN + '<span>' + esc(i.tag) + '</span></div>' : '')
+    h += '<div class="item' + (i.tag ? ' tagged' + (/special|jackpot/i.test(i.tag) ? ' special' : '') : '') + (i.out ? ' soldout' : '') + '" data-id="' + esc(i.id) + '" style="--d:' + delay + '">'
+      + (i.tag ? '<div class="tg">' + CROWN + '<span>' + esc(i.tag) + '</span></div>' : '')
       + '<button type="button" class="fav' + (fav ? ' on' : '') + '" data-f="' + esc(i.id) + '" aria-label="Favorit: ' + esc(i.n) + '" aria-pressed="' + fav + '">' + HEART + '</button>'
       + '<div class="media">' + img + '</div>'
       + '<div class="nm">' + esc(i.n) + '</div>'
@@ -596,13 +790,21 @@ function buildPage() {
   h += '</div>';
 
   h += '<div class="card" id="bon" style="margin-top:20px">'
+    + '<button type="button" class="dn" id="dn" aria-pressed="false">'
+    +   '<span class="dn-t">🎲 Doppelt oder nichts</span>'
+    +   '<span class="dn-s">Doppelter Preis oder gratis – das Glück entscheidet</span>'
+    +   '<span class="dn-st" id="dnst">AUS</span></button>'
+    + '<p class="dnlock" id="dnlock" hidden>🔒 Nach dem Dreh ist die Bestellung gesperrt.</p>'
     + '<button type="button" class="btn alt again" id="again" hidden>🔁 Wie letztes Mal</button>'
     + '<div class="receipt" id="receipt"></div>'
     + '<div class="namebox"><label class="name-label" for="nm">Dein Name</label>'
     + '<input type="text" id="nm" placeholder="z. B. Max" maxlength="40" autocomplete="given-name" autocapitalize="words" enterkeyhint="done" value="' + esc(draft.name) + '"></div>'
     + '<div class="namebox"><label class="name-label" for="note">Anmerkung (optional)</label>'
     + '<textarea id="note" rows="2" maxlength="200" placeholder="z. B. Brötchen bitte ungeschnitten">' + esc(draft.note) + '</textarea></div>'
-    + '<button type="button" class="btn alt" id="reset">🔄 Neue Runde</button>'
+    + '<div class="slotwrap" id="slotwrap" hidden aria-label="Slot-Maschine">'
+    +   '<div class="slotm"><div class="slot" aria-hidden="true"><div class="reel">🥐</div><div class="reel">👑</div><div class="reel">🥐</div></div><button type="button" class="lever" id="lever" aria-label="Hebel ziehen"></button></div>'
+    +   '<div class="slothint" id="slothint" role="status" aria-live="polite"></div>'
+    +   '<div class="slotmeta"><span id="spins"></span></div></div>'
     + '<a class="btn spin" id="wa" href="#" rel="noopener">💬 Per WhatsApp bestellen</a>'
     + '<a class="btn alt pay" id="payb" href="#">💳 Jetzt bezahlen</a>'
     + '<p class="msg" id="msg" role="status" aria-live="polite"></p></div>';
@@ -613,6 +815,11 @@ function buildPage() {
   });
 }
 
+function dnRowHTML() {
+  if (!draft.dn) return "";
+  const lab = spinning ? "dreht …" : !draft.spin ? "noch offen" : draft.spin.mode === "double" ? "×2" : draft.spin.mode === "free" ? "GRATIS" : "×1";
+  return '<div class="rl"><span>🎲 Doppelt oder nichts</span><span>' + lab + '</span></div>';
+}
 function receiptHTML(s) {
   const rows = ITEMS.filter(i => (draft.q[i.id] || 0) > 0).map(i =>
     '<div class="rl"><span>' + draft.q[i.id] + '× ' + esc(i.n) + '</span><span>' + eur(i.p * draft.q[i.id]) + '</span></div>').join("")
@@ -623,7 +830,7 @@ function receiptHTML(s) {
     + '<div class="dash"></div>' + rows + '<div class="dash"></div>'
     + '<div class="rl"><span>Ware</span><span>' + eur(s.ware) + '</span></div>'
     + '<div class="rl"><span>Pfand</span><span>' + eur(s.pfand) + '</span></div>'
-    + (s.clown ? '<div class="rl"><span>🤡 Clown-Aufschlag' + (draft.clowns > 1 ? ' ×' + draft.clowns : '') + '</span><span>' + eur(s.clown) + '</span></div>' : '')
+    + dnRowHTML()
     + '<div class="dash"></div>'
     + '<div class="rl rt"><span>SUMME</span><span>' + eur(s.total) + '</span></div>'
     + '<div class="rf">Danke für deinen Einsatz!</div>';
@@ -633,6 +840,8 @@ function receiptHTML(s) {
 let bonVisible = false, uiReady = false;
 function updateUI() {
   const s = sums();
+  const done = day.sent;           // heute schon bestellt
+  const locked = !!draft.spin || done;     // nach Dreh oder Bestellung ist der Warenkorb gesperrt
   ITEMS.forEach(i => {
     const c = cards[i.id]; if (!c) return;
     const q = draft.q[i.id] || 0;
@@ -641,24 +850,48 @@ function updateUI() {
       c.out.textContent = q;
       if (uiReady) { c.out.classList.remove("bump"); void c.out.offsetWidth; c.out.classList.add("bump"); }
     }
-    c.minus.disabled = q === 0;
-    c.plus.disabled = q >= MAX_QTY;
+    c.minus.disabled = locked || q === 0;
+    c.plus.disabled = locked || q >= MAX_QTY;
   });
   $("#receipt").innerHTML = receiptHTML(s);
   const cl = $("#closed"), isC = isClosed(); cl.hidden = !isC; if (isC) cl.textContent = closedText();
 
+  /* Doppelt oder nichts: Schalter, Slot, Hauptknopf */
+  const dn = $("#dn");
+  dn.setAttribute("aria-pressed", String(draft.dn));
+  dn.disabled = locked || spinning;
+  $("#dnst").textContent = draft.dn ? "AN ✓" : "AUS";
+  const dl = $("#dnlock"); dl.hidden = !locked;
+  dl.textContent = done ? "✅ Heute schon bestellt – pro Tag ist nur eine Bestellung möglich." : "🔒 Nach dem Dreh ist die Bestellung gesperrt.";
+  $("#slotwrap").hidden = !draft.dn;
+  const lv = $("#lever");
+  if (spinning || locked) lv.setAttribute("aria-disabled", "true"); else lv.removeAttribute("aria-disabled");
+  if (!spinning) renderSlot();
+  const wa = $("#wa");
+  wa.textContent = spinning ? "🎰 Walzen drehen …"
+    : done ? (day.msg ? "💬 Nachricht erneut öffnen" : "✅ Heute schon bestellt")
+    : draft.dn && !draft.spin ? "🎰 Drehen – danach per WhatsApp bestellen"
+    : draft.spin ? "💬 Ergebnis per WhatsApp senden"
+    : "💬 Per WhatsApp bestellen";
+  if (spinning || (done && !day.msg)) wa.setAttribute("aria-disabled", "true"); else wa.removeAttribute("aria-disabled");
+
+  /* Bezahlen: erst nach dem Dreh, bei Gratis gibt es nichts zu zahlen */
   const pay = $("#payb");
-  if (s.base > 0) {
+  const payBlocked = draft.dn && (!draft.spin || spinning);
+  if (s.base > 0 && !payBlocked && s.total > 0) {
     pay.href = "https://paypal.me/LHrauda/" + (s.total / 100).toFixed(2) + "EUR";
     pay.target = "_blank"; pay.rel = "noopener noreferrer";
   } else {
     pay.href = "#"; pay.removeAttribute("target");
   }
-  pay.textContent = "💳 Jetzt bezahlen" + (s.base > 0 ? " (" + eur(s.total) + ")" : "");
+  pay.textContent = s.base === 0 ? "💳 Jetzt bezahlen"
+    : payBlocked ? "💳 Erst drehen, dann bezahlen"
+    : s.total === 0 ? "🎁 Gratis – nichts zu bezahlen"
+    : "💳 Jetzt bezahlen (" + eur(s.total) + ")";
 
   const m = $("#msg"); m.textContent = status.t; m.className = "msg " + status.c;
   const ak = Object.keys(lastOrder), ab = $("#again");
-  ab.hidden = !ak.length;
+  ab.hidden = !ak.length || locked;
   if (ak.length) {
     let cnt = 0, tot = 0;
     ak.forEach(id => { const i = BYID[id]; if (i) { cnt += lastOrder[id]; tot += lastOrder[id] * (i.p + (i.d ? PFAND * i.d : 0)); } });
@@ -676,8 +909,37 @@ function updateUI() {
 }
 function commit() { updateUI(); saveDraft(); }
 
+/* Stand mit anderen Tabs abgleichen: heute schon gedreht oder bestellt? Neuer Tag = neue Bestellung */
+function adoptDay() {
+  const prevDay = day.d;
+  day = loadDay();
+  if (prevDay !== day.d) {
+    draft.q = {}; draft.note = ""; draft.dn = false; draft.spin = null; draft.no = newNo();
+    const n = $("#note"); if (n) n.value = "";
+    status = { t: "", c: "" };
+  }
+  if (day.draft) {
+    const d = parseDraft(day.draft);
+    draft.q = d.q; draft.no = d.no; draft.dn = d.dn; draft.spin = d.spin;
+  }
+}
+function syncDay() {
+  if (spinning) return;
+  const snap = () => day.d + "|" + day.sent + "|" + JSON.stringify(draft.q) + "|" + JSON.stringify(draft.spin);
+  const before = snap();
+  adoptDay();
+  if (snap() !== before) commit();
+}
+addEventListener("focus", syncDay);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) syncDay(); });
+function openWA(text) {
+  const url = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(text);
+  const win = window.open(url, "_blank");
+  if (win) { try { win.opener = null; } catch (err) {} } else { location.href = url; }
+}
+
 function setQty(id, delta) {
-  if (!cards[id]) return;
+  if (!cards[id] || draft.spin || day.sent) return;
   const cur = draft.q[id] || 0;
   const n = Math.min(MAX_QTY, Math.max(0, cur + delta));
   if (n === cur) return;
@@ -695,6 +957,11 @@ function isClosed() {
 function closedText() { return "⏰ Bestellschluss war um " + ORDER_DEADLINE + " Uhr – heute leider geschlossen."; }
 
 function check() {
+  if (day.sent) {
+    status = { t: "✅ Heute hast du schon bestellt – pro Tag ist nur eine Bestellung möglich.", c: "ok" };
+    updateUI();
+    return false;
+  }
   if (isClosed()) {
     status = { t: closedText(), c: "err" };
     updateUI();
@@ -716,28 +983,6 @@ function check() {
   return true;
 }
 
-/* „Neue Runde“ fragt einmal nach, damit nichts aus Versehen gelöscht wird */
-let resetTimer = null;
-function disarmReset() {
-  clearTimeout(resetTimer); resetTimer = null;
-  const b = $("#reset"); if (b) { b.textContent = "🔄 Neue Runde"; b.classList.remove("warn"); }
-}
-function resetRound() {
-  const dirty = Object.keys(draft.q).length > 0 || draft.note.trim() || draft.clowns > 0;
-  const b = $("#reset");
-  if (dirty && !resetTimer) {
-    b.textContent = "⚠️ Wirklich alles löschen? Nochmal tippen";
-    b.classList.add("warn");
-    resetTimer = setTimeout(disarmReset, 3500);
-    return;
-  }
-  disarmReset();
-  draft.q = {}; draft.note = ""; draft.clowns = 0; draft.no = newNo();
-  $("#note").value = "";
-  status = { t: "Alles auf null – neue Runde, neues Glück!", c: "ok" };
-  commit();
-}
-
 /* ---------- Plus/Minus gedrückt halten = schnell weiterzählen ---------- */
 let holdT = null, holdI = null, held = false;
 function stopHold() { clearTimeout(holdT); clearInterval(holdI); holdT = holdI = null; }
@@ -755,9 +1000,18 @@ document.addEventListener("click", e => {
   const t = e.target;
   const pb = t.closest("#payb");
   if (pb) {
-    if (sums().base === 0) {
+    const s = sums();
+    if (s.base === 0) {
       e.preventDefault();
       status = { t: "Wähle zuerst mindestens einen Artikel.", c: "err" };
+      updateUI();
+    } else if (draft.dn && (!draft.spin || spinning)) {
+      e.preventDefault();
+      status = { t: "Erst drehen – danach kannst du bezahlen.", c: "err" };
+      updateUI();
+    } else if (s.total === 0) {
+      e.preventDefault();
+      status = { t: "🎁 Gratis – du musst nichts bezahlen.", c: "ok" };
       updateUI();
     }
     return;
@@ -765,19 +1019,27 @@ document.addEventListener("click", e => {
   const w = t.closest("#wa");
   if (w) {
     e.preventDefault();
+    if (spinning) return;
+    adoptDay();
+    if (day.sent) {                              // heute schon bestellt: höchstens dieselbe Nachricht noch einmal öffnen
+      if (day.msg) { status = { t: "💬 Dieselbe Nachricht erneut geöffnet – dort auf „Senden“ tippen, falls noch nicht geschehen.", c: "ok" }; commit(); openWA(day.msg); }
+      else commit();
+      return;
+    }
+    if (draft.dn && !draft.spin) { startSpin(); return; }   // erst drehen, dann senden
     if (!check()) return;
-    const url = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(orderText());
+    const text = orderText();
+    day.sent = true; day.msg = text; day.draft = copyDraft(); saveDay();
     saveLast(draft.q);
     lastOrder = loadLast();
     status = { t: "💬 WhatsApp geöffnet – dort noch auf „Senden“ tippen!", c: "ok" };
-    updateUI();
-    const win = window.open(url, "_blank");
-    if (win) { try { win.opener = null; } catch (err) {} } else { location.href = url; }
+    commit();
+    openWA(text);
     return;
   }
   const chip = t.closest(".chip");
   if (chip) { setActiveChip(+chip.dataset.n, false); return; }
-  if (t.closest("#lever")) { if (!spinning) spin(); return; }
+  if (t.closest("#lever")) { startSpin(); return; }
   const b = t.closest("button");
   if (!b) return;
   if ((b.dataset.p || b.dataset.m) && held) { held = false; return; }
@@ -793,18 +1055,28 @@ document.addEventListener("click", e => {
   } else if (b.id === "favf") {
     favOnly = !favOnly;
     refreshFavFilter();
+  } else if (b.id === "dn") {
+    if (draft.spin || spinning) return;
+    draft.dn = !draft.dn;
+    status = { t: "", c: "" };
+    commit();
   } else if (b.dataset.p) {
     setQty(b.dataset.p, 1);
   } else if (b.dataset.m) {
     setQty(b.dataset.m, -1);
   } else if (b.id === "again") {
+    if (draft.spin) return;
     draft.q = Object.assign({}, lastOrder);
     status = { t: "Letzte Bestellung geladen.", c: "ok" };
     commit();
-  } else if (b.id === "reset") {
-    resetRound();
-
   }
+});
+
+/* Prüf-Ansicht: Zwischenablage einfügen */
+document.addEventListener("click", async e => {
+  if (!e.target.closest("#vpaste")) return;
+  try { $("#vtext").value = await navigator.clipboard.readText(); runVerify(); }
+  catch (err) { const box = $("#vres"); box.className = "vres err"; box.textContent = "Zwischenablage nicht lesbar – bitte die Nachricht von Hand ins Feld einfügen."; }
 });
 
 document.addEventListener("keydown", e => {
@@ -814,6 +1086,7 @@ document.addEventListener("input", e => {
   if (e.target.id === "nm") { draft.name = e.target.value; saveName(draft.name); }
   if (e.target.id === "note") { draft.note = e.target.value; saveDraft(); }
   if (e.target.id === "q") applyFilter();
+  if (e.target.id === "vtext") runVerify();
 });
 
 /* ---------- Suche & Favoriten-Filter ---------- */
@@ -906,10 +1179,19 @@ chipEls = $$(".chip");
 catEls = $$(".cat");
 activeChip = 0;
 chipEls[0].setAttribute("aria-current", "true");
-showMeta();
 updateUI();
 refreshFavFilter();
-setInterval(updateUI, 60000);
+setInterval(() => { syncDay(); updateUI(); }, 60000);
+
+/* Prüf-Ansicht für den Besteller: Seite mit #pruefen am Ende der Adresse öffnen */
+function syncMode() {
+  const v = location.hash === "#pruefen";
+  document.body.classList.toggle("vmode", v);
+  $("#verify").hidden = !v;
+  if (v) window.scrollTo(0, 0);
+}
+addEventListener("hashchange", syncMode);
+syncMode();
 </script>
 </body>
 </html>
