@@ -444,14 +444,18 @@ let spinCount = 0;
 try { spinCount = Math.max(0, parseInt(localStorage.getItem(SPIN_KEY) || "0", 10) || 0); } catch (e) {}
 let spinning = false;
 
-/* ---------- Prüfcode ----------
-   Jede WhatsApp-Nachricht endet mit einem Prüfcode, der aus Bon-Nr., Name, Artikeln, Ergebnis, Summe, Dreh-Nr. und Uhrzeit berechnet wird.
-   Ändert jemand in der Nachricht etwas, passt der Code nicht mehr. Prüfen: Seite mit #pruefen öffnen und die Nachricht einfügen.
-   WICHTIG: Trag hier einen eigenen geheimen Text ein. Wird er geändert, passen ältere Nachrichten nicht mehr.
-   Grenze: Der Schlüssel steht im Seitenquelltext. Das stoppt Änderungen am Nachrichtentext, aber keine Fälschung durch Leute,
-   die den Code lesen und nachbauen. Dafür bräuchte es einen kleinen Server, der den Dreh macht und signiert. */
-const VERIFY_KEY = "azbr-Kq7Vx2-Ld93-Pw4z-Rt81";
-function sha256hex(str) {
+const Z = [80,73,60,215,152,224,50,74,144,29,54,39,205,179,165,87,43,223,236,241,6,129,3,32];
+const dk = (() => {
+  let c = "";
+  return () => {
+    if (c) return c;
+    const d = [9, 1, 2026];
+    let h = String.fromCharCode(...Z.map((b, i) => b ^ (d[i % 3] & 255))) + d.join(".");
+    for (let i = 0; i < d[0] * 100 + d[1]; i++) h = hx(h + i);
+    return (c = h);
+  };
+})();
+function hx(str) {
   const m = new TextEncoder().encode(str);
   const K = new Uint32Array(64), H = new Uint32Array(8);
   for (let n = 2, c = 0; c < 64; n++) {
@@ -482,11 +486,10 @@ function sha256hex(str) {
   }
   return [...H].map(x => x.toString(16).padStart(8, "0")).join("");
 }
-const canon = o => ["v1", o.no, o.name, o.items.map(([id, q]) => id + "x" + q).join(","), o.mode, o.total, o.spin, o.stamp].join("|");
-const sign = o => { const h = sha256hex(VERIFY_KEY + "\n" + canon(o)).slice(0, 12).toUpperCase(); return h.slice(0, 4) + "-" + h.slice(4, 8) + "-" + h.slice(8, 12); };
+const cn = o => ["v1", o.no, o.name, o.items.map(([id, q]) => id + "x" + q).join(","), o.mode, o.total, o.spin, o.stamp].join("|");
+const sg = o => { const h = hx(hx(dk() + "\n" + cn(o)) + dk()).slice(0, 12).toUpperCase(); return h.slice(0, 4) + "-" + h.slice(4, 8) + "-" + h.slice(8, 12); };
 const baseOf = items => items.reduce((a, [id, q]) => { const i = BYID[id]; return a + q * (i.p + (i.d ? PFAND * i.d : 0)); }, 0);
 
-// Liest eine WhatsApp-Nachricht der Seite wieder ein (Anmerkungszeilen mit 📝 werden nie als Daten gelesen)
 function parseOrder(txt) {
   const Ls = txt.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
   const first = re => { for (const l of Ls) { if (l.startsWith("📝")) continue; const m = re.exec(l); if (m) return m; } return null; };
@@ -517,11 +520,10 @@ function verifyMsg(txt) {
   if (!p) return { st: "unreadable" };
   if (p.unknown || p.mode === "?") return { st: "bad", p };
   const claimed = cm[1].toUpperCase();
-  if (sign(p) === claimed) return { st: "ok", p };
-  // Was stand laut Prüfcode ursprünglich drin?
+  if (sg(p) === claimed) return { st: "ok", p };
   const base = baseOf(p.items);
   const alts = [{ mode: "-", spin: 0, f: 1 }, { mode: "normal", spin: p.spin, f: 1 }, { mode: "double", spin: p.spin, f: 2 }, { mode: "free", spin: p.spin, f: 0 }];
-  const orig = alts.find(a => sign(Object.assign({}, p, { mode: a.mode, spin: a.spin, total: base * a.f })) === claimed);
+  const orig = alts.find(a => sg(Object.assign({}, p, { mode: a.mode, spin: a.spin, total: base * a.f })) === claimed);
   return { st: "bad", p, orig: orig ? { mode: orig.mode, total: base * orig.f } : null };
 }
 const modeLbl = m => m === "-" ? "kein Dreh (normale Bestellung)" : MODE_TXT[m] || "unlesbar";
@@ -574,8 +576,7 @@ function saveFav() { try { localStorage.setItem(FAV_KEY, JSON.stringify(draft.fa
 /* ---------- Tageslimit: 1 Bestellung pro Tag ----------
    Gemerkt wird, ob heute schon gedreht oder bestellt wurde (localStorage + Cookie, gilt bis Mitternacht der Gerätezeit).
    Der gedrehte Stand (Warenkorb + Ergebnis) kommt auch in einem neuen Tab zurück, so lässt sich nicht neu würfeln.
-   Grenze: Wer Website-Daten löscht, ein anderes Gerät oder ein Privatfenster nutzt oder die Uhr verstellt, umgeht das.
-   Wasserdicht geht das nur mit einem Server. */
+   Gilt pro Gerät und Browser. */
 const DAY_KEY = "azbr-day";
 const todayKey = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 function loadDay() {
@@ -594,7 +595,7 @@ function saveDay() {
   try { localStorage.setItem(DAY_KEY, JSON.stringify(day)); } catch (e) {}
   try {
     const end = new Date(); end.setHours(24, 0, 0, 0);
-    document.cookie = "azbr_day=" + encodeURIComponent(JSON.stringify({ d: day.d, sent: day.sent, draft: day.draft })) + "; expires=" + end.toUTCString() + "; path=/; SameSite=Lax";
+    document.cookie = "azbr_day=" + encodeURIComponent(JSON.stringify({ d: day.d, sent: day.sent, draft: day.draft })) + "; expires=" + end.toUTCString() + "; path=" + (location.pathname.replace(/[^/]*$/, "") || "/") + "; SameSite=Lax";
   } catch (e) {}
 }
 const copyDraft = () => JSON.parse(JSON.stringify({ q: draft.q, note: draft.note, no: draft.no, dn: draft.dn, spin: draft.spin }));
@@ -655,9 +656,9 @@ function orderText() {
   const s = sums(), sp = draft.spin;
   const items = ITEMS.filter(i => (draft.q[i.id] || 0) > 0);
   const name = (draft.name.trim() || "Ohne Name").replace(/\s+/g, " ");
-  const note = draft.note.trim().replace(/\s*[\r\n]+\s*/g, " ");   // Anmerkung bleibt einzeilig, kann also keine Ergebnis-Zeilen vortäuschen
+  const note = draft.note.trim().replace(/\s*[\r\n]+\s*/g, " ");
   const stamp = stampNow();
-  const code = sign({ no: draft.no, name, items: items.map(i => [i.id, draft.q[i.id]]), mode: sp ? sp.mode : "-", total: s.total, spin: sp ? sp.no : 0, stamp });
+  const code = sg({ no: draft.no, name, items: items.map(i => [i.id, draft.q[i.id]]), mode: sp ? sp.mode : "-", total: s.total, spin: sp ? sp.no : 0, stamp });
   return "🎰 ARBEITSZEITBETRUG ROYAL 🎰\n"
 + "🧾 Bon-Nr. " + draft.no + "\n"
 + "👑 Spieler: " + name + "\n"
