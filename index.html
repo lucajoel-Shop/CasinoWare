@@ -430,7 +430,7 @@ const newNo = () => String(1000 + Math.floor(Math.random() * 9000));
 const API_URL = "";
 
 /* ---------- „Doppelt oder nichts“: Regeln ---------- */
-// Ein Dreh pro Bestellung, nur zwei Ergebnisse: 1 zu 70 gratis, sonst doppelter Preis.
+// Ein Dreh pro Bestellung, nur zwei Ergebnisse: gratis, sonst doppelter Preis.
 // Gilt für die Gesamtsumme (Ware + Pfand).
 const FREE_CHANCE = 1 / 70;   // alles andere ist doppelt
 const MODES = ["normal", "double", "free"];
