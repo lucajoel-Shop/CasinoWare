@@ -313,6 +313,8 @@ body.vmode .cartbar{display:none}
 .vprices{margin:12px 0;color:#fff}
 .vprices summary{cursor:pointer;font-weight:600}
 .vprices textarea{margin-top:8px;font-size:13px}
+.tip{display:block;margin-top:4px;font-size:12px;opacity:.9}
+.btn.spin.off{opacity:.45}
 </style>
 </head>
 <body>
@@ -327,7 +329,7 @@ body.vmode .cartbar{display:none}
 <div><span>Jeder Biss<br>ein Gewinn</span><svg class="crown" viewBox="0 0 64 44" aria-hidden="true"><path d="M4 10l14 12L32 2l14 20L60 10l-6 28H10z"/><rect x="10" y="40" width="44" height="4" rx="2"/></svg></div>
 <div><span>Snack · Play<br>Enjoy · Repeat</span><svg class="crown" viewBox="0 0 64 44" aria-hidden="true"><path d="M4 10l14 12L32 2l14 20L60 10l-6 28H10z"/><rect x="10" y="40" width="44" height="4" rx="2"/></svg></div>
 </div>
-<p class="sub">Name eintragen, Mengen wählen, dann per WhatsApp abschicken.</p>
+<p class="sub">Name eintragen, Mengen wählen, dann per WhatsApp abschicken.<small class="tip" id="dl" hidden></small></p>
 </header>
 
 <section class="card verify" id="verify" hidden aria-label="Bestellung prüfen">
@@ -365,7 +367,7 @@ body.vmode .cartbar{display:none}
 const PHONE = "4917656998961";
 const PFAND = 25;
 const MAX_QTY = 99;
-const ORDER_DEADLINE = "";        // Bestellschluss, z. B. "09:30" ("" = kein Bestellschluss)
+const ORDER_DEADLINE = "11:30";        // Bestellschluss, z. B. "09:30" ("" = kein Bestellschluss)
 
 /* ============================================================
    PRODUKTLISTE – hier kannst du alles anpassen (eine Zeile = ein Produkt)
@@ -914,6 +916,7 @@ function updateUI() {
   });
   $("#receipt").innerHTML = receiptHTML(s);
   const cl = $("#closed"), isC = isClosed(); cl.hidden = !isC; if (isC) cl.textContent = closedText();
+  const dlEl = $("#dl"); dlEl.hidden = !ORDER_DEADLINE || isC; dlEl.textContent = "⏰ Bestellungen bis " + ORDER_DEADLINE + " Uhr";
 
   /* Doppelt oder nichts: Schalter, Slot, Hauptknopf */
   const dn = $("#dn");
@@ -933,6 +936,7 @@ function updateUI() {
     : draft.spin ? "💬 Ergebnis per WhatsApp senden"
     : "💬 Per WhatsApp bestellen";
   if (spinning || (done && !day.msg)) wa.setAttribute("aria-disabled", "true"); else wa.removeAttribute("aria-disabled");
+  wa.classList.toggle("off", isC && !done);
 
   /* Bezahlen: erst nach dem Dreh, bei Gratis gibt es nichts zu zahlen */
   const pay = $("#payb");
