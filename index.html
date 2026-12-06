@@ -1277,7 +1277,7 @@ function syncMode() {
   const v = location.hash === "#pruefen";
   document.body.classList.toggle("vmode", v);
   $("#verify").hidden = !v;
-  if (v) { window.scrollTo(0, 0); $("#vprices").value = ITEMS.map(i => "  " + JSON.stringify(i.id) + ": [" + i.p + ", " + (i.d || 0) + "]").join(",\n"); }
+  if (v) { window.scrollTo(0, 0); $("#vprices").value = ITEMS.map(i => "  " + JSON.stringify(i.id) + ": [" + i.p + ", " + (i.d || 0) + ", " + JSON.stringify(i.n) + "]").join(",\n"); }
 }
 addEventListener("hashchange", syncMode);
 syncMode();

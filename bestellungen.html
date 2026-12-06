@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<title>Bestellungen – Arbeitszeitbetrug Royal</title>
+<style>
+:root{--bg:#000;--surf:#080808;--surf2:#111;--line:#262626;--gold:#ffd25a;--ok:#8dffa0;--err:#ffa0a0;--serif:"Playfair Display",Georgia,"Times New Roman",serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:#fff;font:16px/1.4 var(--serif);text-shadow:0 0 5px rgba(255,255,255,.5),0 0 14px rgba(255,255,255,.2);
+  padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+main{max-width:720px;margin:0 auto;padding:16px 12px 48px}
+[hidden]{display:none!important}
+h1{margin:6px 0 2px;font-size:clamp(22px,6vw,32px);text-align:center;letter-spacing:.5px;text-shadow:0 0 6px #fff,0 0 18px rgba(255,255,255,.6)}
+.sub{margin:0 0 16px;text-align:center;opacity:.85;font-size:14px}
+.card{background:var(--surf);border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+label.lbl{display:block;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:6px}
+input[type=password]{width:100%;font:inherit;font-size:18px;font-weight:700;background:#000;color:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px;text-shadow:inherit}
+input[type=password]:focus{border-color:#fff;outline:none;box-shadow:0 0 0 3px rgba(255,210,90,.35)}
+button,.btn{font:inherit;color:#fff;touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.btn{display:block;width:100%;margin-top:10px;padding:13px;border-radius:12px;border:1.5px solid #fff;background:#d8d8d8;color:#000;font-weight:700;text-shadow:none}
+.btn.alt{background:transparent;color:#fff;border-color:#555;text-shadow:inherit}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.row .btn{width:auto;margin:0;padding:10px 14px;font-size:14px}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:10px}
+.chk input{width:20px;height:20px;accent-color:#fff}
+.msg{min-height:20px;margin:10px 0 0;font-weight:600;font-size:14px}
+.msg.err{color:var(--err);text-shadow:0 0 8px rgba(255,120,120,.7)}.msg.ok{color:var(--ok);text-shadow:0 0 8px rgba(120,255,150,.7)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.stat{background:var(--surf2);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:12px;opacity:.85;letter-spacing:.5px}
+.stat.warn b{color:var(--gold);text-shadow:0 0 8px rgba(255,210,90,.8)}
+h2{margin:0 0 8px;font-size:16px;letter-spacing:1.5px;text-transform:uppercase}
+ul.shop{margin:0;padding:0;list-style:none}
+ul.shop li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed #333;font-size:17px}
+ul.shop li:last-child{border:0}
+ul.shop b{min-width:44px;text-align:right}
+.order{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:var(--surf)}
+.order.new{border-color:var(--gold);box-shadow:0 0 14px rgba(255,210,90,.6)}
+.order.isdone{opacity:.55}
+.oh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.oh .nm{font-size:18px;font-weight:700}
+.oh .tm{font-size:13px;opacity:.85;white-space:nowrap}
+.items{margin:6px 0;font-size:15px}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid #555;font-size:12px;margin-right:6px}
+.badge.dbl{border-color:#ff9a9a;color:#ffb0b0}.badge.free{border-color:var(--ok);color:var(--ok)}
+.sum{font-size:18px;font-weight:700}
+.tgs{display:flex;gap:8px;margin-top:8px}
+.tg{flex:1;padding:10px 6px;border-radius:10px;border:1.5px solid #444;background:transparent;font-size:14px;font-weight:600}
+.tg[aria-pressed="true"]{border-color:var(--ok);background:rgba(141,255,160,.12);color:var(--ok)}
+.tg:disabled{opacity:.5}
+.empty{text-align:center;opacity:.8;padding:20px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>📋 Bestellungen</h1>
+<p class="sub" id="day">Nur für dich – mit Passwort</p>
+
+<section class="card" id="login">
+  <label class="lbl" for="pw">Passwort</label>
+  <input type="password" id="pw" autocomplete="current-password" placeholder="Dein Admin-Passwort">
+  <label class="chk"><input type="checkbox" id="remember"> Auf diesem Gerät merken</label>
+  <button class="btn" id="go" type="button">Anmelden</button>
+  <p class="msg" id="lmsg" role="status" aria-live="polite"></p>
+</section>
+
+<div id="app" hidden>
+  <section class="card">
+    <div class="row">
+      <button class="btn" id="reload" type="button">🔄 Neu laden</button>
+      <button class="btn alt" id="logout" type="button">Abmelden</button>
+    </div>
+    <label class="chk"><input type="checkbox" id="auto"> Automatisch alle 30 Sekunden aktualisieren</label>
+    <p class="msg" id="amsg" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="card"><div class="stats" id="stats"></div></section>
+
+  <section class="card">
+    <div class="row"><h2>🛒 Einkaufsliste</h2></div>
+    <label class="chk" style="margin:0 0 8px"><input type="checkbox" id="incdone"> Auch erledigte Bestellungen mitzählen</label>
+    <ul class="shop" id="shop"></ul>
+  </section>
+
+  <h2 style="margin:18px 4px 8px">Bestellungen</h2>
+  <div id="orders"></div>
+</div>
+</main>
+
+<script>
+"use strict";
+/* Adresse deines Workers (wie in index.html) */
+const API_URL = "https://azb-royal.lucajoelhrauda1.workers.dev";
+const KEY_STORE = "azbr-admin-key", AUTO_STORE = "azbr-admin-auto";
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const eur = c => (c / 100).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+
+let key = "", orders = [], seen = null, timer = null, newIds = new Set(), busy = false;
+
+async function api(path, body) {
+  const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 12000);
+  try {
+    const res = await fetch(API_URL.replace(/\/$/, "") + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ key }, body)), signal: ctl.signal });
+    let j = {}; try { j = await res.json(); } catch (e) {}
+    if (!res.ok) { const err = new Error(j.error || "Fehler (" + res.status + ")"); err.status = res.status; throw err; }
+    return j;
+  } catch (e) {
+    if (e.status) throw e;
+    throw new Error("Keine Verbindung zum Server.");
+  } finally { clearTimeout(to); }
+}
+
+const id = o => o.k + "#" + o.idx + "#" + o.no;
+const timeOf = o => String(o.stamp || "").split(", ")[1] || "";
+
+function render() {
+  const total = orders.reduce((a, o) => a + o.total, 0);
+  const paid = orders.reduce((a, o) => a + (o.paid || o.total === 0 ? o.total : 0), 0);
+  const free = orders.filter(o => o.mode === "free").length, dbl = orders.filter(o => o.mode === "double").length;
+  $("#stats").innerHTML =
+    '<div class="stat"><b>' + orders.length + '</b><span>Bestellungen</span></div>' +
+    '<div class="stat"><b>' + eur(total) + '</b><span>Gesamt</span></div>' +
+    '<div class="stat"><b>' + eur(paid) + '</b><span>bezahlt</span></div>' +
+    '<div class="stat ' + (total - paid > 0 ? "warn" : "") + '"><b>' + eur(total - paid) + '</b><span>noch offen</span></div>' +
+    '<div class="stat"><b>' + dbl + '</b><span>💸 doppelt</span></div>' +
+    '<div class="stat"><b>' + free + '</b><span>🎁 gratis</span></div>';
+
+  const inc = $("#incdone").checked, agg = {};
+  orders.filter(o => inc || !o.done).forEach(o => o.items.forEach(([iid, q, n]) => { (agg[iid] = agg[iid] || { n, q: 0 }).q += q; }));
+  const list = Object.values(agg).sort((a, b) => a.n.localeCompare(b.n, "de"));
+  $("#shop").innerHTML = list.length ? list.map(x => '<li><span>' + esc(x.n) + '</span><b>' + x.q + '×</b></li>').join("") : '<li class="empty" style="display:block;border:0">Nichts zu besorgen.</li>';
+
+  $("#orders").innerHTML = orders.length ? orders.slice().reverse().map(o => {
+    const badge = o.mode === "double" ? '<span class="badge dbl">💸 doppelt</span>' : o.mode === "free" ? '<span class="badge free">🎁 gratis</span>' : "";
+    const items = o.items.map(([, q, n]) => q + "× " + esc(n)).join(", ");
+    return '<div class="order' + (newIds.has(id(o)) ? " new" : "") + (o.done ? " isdone" : "") + '">' +
+      '<div class="oh"><span class="nm">' + esc(o.name) + '</span><span class="tm">' + esc(timeOf(o)) + ' · Bon ' + esc(o.no) + '</span></div>' +
+      '<div class="items">' + items + '</div>' +
+      '<div>' + badge + '<span class="sum">' + eur(o.total) + '</span></div>' +
+      '<div class="tgs">' +
+        '<button type="button" class="tg" data-k="' + esc(o.k) + '" data-i="' + o.idx + '" data-f="paid" aria-pressed="' + (o.paid || o.total === 0) + '"' + (o.total === 0 ? " disabled" : "") + '>' + (o.total === 0 ? "🎁 nichts zu zahlen" : "💶 bezahlt") + '</button>' +
+        '<button type="button" class="tg" data-k="' + esc(o.k) + '" data-i="' + o.idx + '" data-f="done" aria-pressed="' + o.done + '">📦 erledigt</button>' +
+      '</div></div>';
+  }).join("") : '<p class="empty">Heute noch keine Bestellungen.</p>';
+}
+
+async function refresh(manual) {
+  if (busy || !key) return;
+  busy = true;
+  try {
+    const j = await api("/list", {});
+    orders = j.orders || [];
+    const ids = new Set(orders.map(id));
+    newIds = new Set();
+    if (seen) ids.forEach(x => { if (!seen.has(x)) newIds.add(x); });
+    seen = ids;
+    const d = String(j.day || "").split("-");
+    $("#day").textContent = "Heute, " + (d.length === 3 ? d[2] + "." + d[1] + "." : "");
+    document.title = newIds.size ? "(" + newIds.size + " neu) Bestellungen" : "Bestellungen – Arbeitszeitbetrug Royal";
+    $("#amsg").textContent = "Stand: " + new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    $("#amsg").className = "msg ok";
+    render();
+  } catch (e) {
+    if (e.status === 401) { logout("Passwort wurde abgelehnt."); }
+    else { $("#amsg").textContent = "⚠️ " + e.message; $("#amsg").className = "msg err"; }
+  } finally { busy = false; }
+}
+
+function startTimer() {
+  clearInterval(timer); timer = null;
+  if ($("#auto").checked) timer = setInterval(() => { if (document.visibilityState === "visible") refresh(); }, 30000);
+}
+function showApp(on) { $("#login").hidden = on; $("#app").hidden = !on; }
+function logout(msg) {
+  key = ""; orders = []; seen = null; clearInterval(timer); lsSet(KEY_STORE, null);
+  showApp(false); $("#pw").value = "";
+  $("#lmsg").textContent = msg || ""; $("#lmsg").className = "msg err";
+}
+
+async function login() {
+  key = $("#pw").value;
+  if (!key) { $("#lmsg").textContent = "Bitte Passwort eingeben."; $("#lmsg").className = "msg err"; return; }
+  $("#lmsg").textContent = "⏳ Prüfe …"; $("#lmsg").className = "msg";
+  try {
+    await api("/list", {});
+    lsSet(KEY_STORE, $("#remember").checked ? key : null);
+    showApp(true); $("#lmsg").textContent = "";
+    await refresh(true); startTimer();
+  } catch (e) {
+    key = "";
+    $("#lmsg").textContent = "⚠️ " + e.message; $("#lmsg").className = "msg err";
+  }
+}
+
+$("#go").addEventListener("click", login);
+$("#pw").addEventListener("keydown", e => { if (e.key === "Enter") login(); });
+$("#reload").addEventListener("click", () => refresh(true));
+$("#logout").addEventListener("click", () => logout(""));
+$("#auto").addEventListener("change", () => { lsSet(AUTO_STORE, $("#auto").checked ? "1" : "0"); startTimer(); });
+$("#incdone").addEventListener("change", render);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && key) refresh(); });
+
+document.addEventListener("click", async e => {
+  const b = e.target.closest(".tg"); if (!b || b.disabled) return;
+  const o = orders.find(x => x.k === b.dataset.k && x.idx === +b.dataset.i), f = b.dataset.f;
+  if (!o) return;
+  const val = !o[f]; o[f] = val; render();                          // sofort anzeigen
+  try { await api("/mark", { k: o.k, idx: o.idx, field: f, value: val }); }
+  catch (err) { o[f] = !val; render(); $("#amsg").textContent = "⚠️ Speichern fehlgeschlagen: " + err.message; $("#amsg").className = "msg err"; }
+});
+
+$("#auto").checked = lsGet(AUTO_STORE) === "1";
+const saved = lsGet(KEY_STORE);
+if (saved) { $("#pw").value = saved; $("#remember").checked = true; login(); }
+</script>
+</body>
+</html>
