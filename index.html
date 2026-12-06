@@ -755,7 +755,6 @@ function renderSlot() {
   } else {
     hint("Erst drehen – danach geht’s per WhatsApp raus.");
   }
-  $("#spins").textContent = "Drehs bisher: " + spinCount.toLocaleString("de-DE");
 }
 
 function startSpin() {
@@ -865,7 +864,7 @@ function buildPage() {
     + '<div class="slotwrap" id="slotwrap" hidden aria-label="Slot-Maschine">'
     +   '<div class="slotm"><div class="slot" aria-hidden="true"><div class="reel">🥐</div><div class="reel">👑</div><div class="reel">🥐</div></div><button type="button" class="lever" id="lever" aria-label="Hebel ziehen"></button></div>'
     +   '<div class="slothint" id="slothint" role="status" aria-live="polite"></div>'
-    +   '<div class="slotmeta"><span id="spins"></span></div></div>'
+    + '</div>'
     + '<a class="btn spin" id="wa" href="#" rel="noopener">💬 Per WhatsApp bestellen</a>'
     + '<a class="btn alt pay" id="payb" href="#">💳 Jetzt bezahlen</a>'
     + '<p class="msg" id="msg" role="status" aria-live="polite"></p></div>';
