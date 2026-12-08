@@ -312,6 +312,24 @@ body.vmode .cartbar{display:none}
   .thumb-badge{font-size:60px}
   .chips{margin-left:0;margin-right:0;border-radius:0 0 14px 14px}
 }
+/* ---------- Countdown bis Bestellschluss ---------- */
+.countdown{margin:14px 6px 0;padding:12px 10px 10px;text-align:center;border:1.5px solid #3a3a3a;border-radius:16px;
+  background:linear-gradient(180deg,#0d0d0d,#000);box-shadow:0 0 14px rgba(255,255,255,.2),inset 0 0 14px rgba(255,255,255,.06)}
+.cd-lbl{font-family:var(--disp);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.cd-time{display:flex;justify-content:center;align-items:flex-start;gap:6px;margin-top:8px}
+.cd-time i{font-style:normal;font-weight:900;font-size:clamp(28px,9vw,42px);line-height:1.1;opacity:.8}
+.cd-cell{min-width:clamp(62px,19vw,84px);padding:6px 4px 4px;border-radius:12px;background:#0f0f0f;border:1px solid #262626}
+.cd-cell b{display:block;font-size:clamp(32px,10vw,48px);line-height:1.05;font-weight:900;font-variant-numeric:tabular-nums;
+  text-shadow:0 0 8px #fff,0 0 22px rgba(255,255,255,.6)}
+.cd-cell small{display:block;margin-top:2px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;opacity:.85}
+.cd-sub{margin-top:8px;font-size:13px;opacity:.9}
+.countdown.warn{border-color:#ffd25a;box-shadow:0 0 16px rgba(255,210,90,.55),inset 0 0 14px rgba(255,210,90,.12)}
+.countdown.warn .cd-cell b{color:#ffe9a8;text-shadow:0 0 8px #ffd25a,0 0 22px rgba(255,210,90,.7)}
+.countdown.urgent{border-color:#ff7a7a;animation:cdpulse 1s ease-in-out infinite alternate}
+.countdown.urgent .cd-cell b{color:#ffb0b0;text-shadow:0 0 8px #ff6b6b,0 0 22px rgba(255,90,90,.8)}
+@keyframes cdpulse{from{box-shadow:0 0 8px rgba(255,90,90,.4),inset 0 0 8px rgba(255,90,90,.1)}to{box-shadow:0 0 24px rgba(255,90,90,.9),inset 0 0 18px rgba(255,90,90,.25)}}
+.countdown.done{border-color:#333;box-shadow:none;opacity:.75}
+.countdown.done .cd-cell b{text-shadow:none;color:#888}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -330,7 +348,7 @@ body.vmode .cartbar{display:none}
 <div><span>Jeder Biss<br>ein Gewinn</span><svg class="crown" viewBox="0 0 64 44" aria-hidden="true"><path d="M4 10l14 12L32 2l14 20L60 10l-6 28H10z"/><rect x="10" y="40" width="44" height="4" rx="2"/></svg></div>
 <div><span>Snack · Play<br>Enjoy · Repeat</span><svg class="crown" viewBox="0 0 64 44" aria-hidden="true"><path d="M4 10l14 12L32 2l14 20L60 10l-6 28H10z"/><rect x="10" y="40" width="44" height="4" rx="2"/></svg></div>
 </div>
-<p class="sub">Name eintragen, Mengen wählen, dann per WhatsApp abschicken.<small class="tip" id="dl" hidden></small></p>
+<p class="sub">Name eintragen, Mengen wählen, dann per WhatsApp abschicken.</p>
 </header>
 
 <section class="card verify" id="verify" hidden aria-label="Bestellung prüfen">
@@ -341,6 +359,16 @@ body.vmode .cartbar{display:none}
 <div class="vres" id="vres" role="status" aria-live="polite"></div>
 <details class="vprices"><summary>Preisliste für den Server (zum Kopieren)</summary><textarea id="vprices" rows="5" readonly aria-label="Preisliste für den Server"></textarea></details>
 <a class="btn alt" href="#">← Zurück zum Shop</a>
+</section>
+
+<section class="countdown" id="cd" role="timer" aria-label="Zeit bis Bestellschluss" hidden>
+  <div class="cd-lbl" id="cdlbl">⏰ Bestellschluss in</div>
+  <div class="cd-time" aria-hidden="true">
+    <div class="cd-cell"><b id="cdh">00</b><small>Std</small></div><i>:</i>
+    <div class="cd-cell"><b id="cdm">00</b><small>Min</small></div><i>:</i>
+    <div class="cd-cell"><b id="cds">00</b><small>Sek</small></div>
+  </div>
+  <div class="cd-sub" id="cdsub"></div>
 </section>
 
 <p class="closed" id="closed" role="status" hidden></p>
@@ -472,9 +500,34 @@ function isClosed() {
   const m = /^(\d{1,2}):(\d{2})$/.exec(ORDER_DEADLINE);
   if (!m) return false;
   const n = new Date();
-  return n.getHours() * 60 + n.getMinutes() > (+m[1]) * 60 + (+m[2]);
+  return n.getHours() * 60 + n.getMinutes() >= (+m[1]) * 60 + (+m[2]);   // ab der vollen Uhrzeit geschlossen
 }
 const closedText = () => "⏰ Bestellschluss war um " + ORDER_DEADLINE + " Uhr – heute leider geschlossen.";
+
+/* Countdown bis Bestellschluss (eigener Kasten, tickt jede Sekunde) */
+let cdClosed = null;
+function deadlineMs() {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(ORDER_DEADLINE);
+  if (!m) return null;
+  const t = new Date(); t.setHours(+m[1], +m[2], 0, 0);
+  return t.getTime();
+}
+function tickCountdown() {
+  const box = $("#cd"), end = deadlineMs();
+  if (end === null) { box.hidden = true; return; }
+  box.hidden = false;
+  const ms = end - Date.now(), closed = ms <= 0;
+  if (closed !== cdClosed) { cdClosed = closed; updateUI(); }          // Banner und Bestellknopf umschalten
+  box.classList.toggle("done", closed);
+  box.classList.toggle("warn", !closed && ms < 30 * 60000);           // letzte 30 Minuten: gelb
+  box.classList.toggle("urgent", !closed && ms < 5 * 60000);          // letzte 5 Minuten: rot
+  const t = Math.max(0, Math.ceil(ms / 1000));
+  $("#cdh").textContent = pad2(Math.floor(t / 3600));
+  $("#cdm").textContent = pad2(Math.floor(t % 3600 / 60));
+  $("#cds").textContent = pad2(t % 60);
+  $("#cdlbl").textContent = closed ? "🔒 Bestellschluss vorbei" : "⏰ Bestellschluss in";
+  $("#cdsub").textContent = closed ? "Neue Bestellungen gibt es morgen wieder." : "heute um " + ORDER_DEADLINE + " Uhr";
+}
 
 /* ---------- 4 Speicher (alles in try/catch: Privat-Modus & Co. dürfen nichts kaputt machen) ---------- */
 /* Schlüssel bewusst unverändert, damit gemerkte Namen, Favoriten & Co. erhalten bleiben */
@@ -504,17 +557,18 @@ function loadFav() {
 }
 const saveFav = () => writeJSON(localStorage, KEY.fav, draft.fav);
 
-/* Tageslimit: 1 Bestellung pro Tag.
-   Gemerkt wird, ob heute schon gedreht oder bestellt wurde (localStorage + Cookie, gilt bis Mitternacht der Gerätezeit).
+/* Tageslimit nur für „Doppelt oder nichts“: 1 Dreh pro Tag. Normale Bestellungen sind unbegrenzt.
+   Gemerkt wird, ob heute schon gedreht (spun) oder mit Dreh bestellt (sent) wurde (localStorage + Cookie, gilt bis Mitternacht der Gerätezeit).
    Der gedrehte Stand (Warenkorb + Ergebnis) kommt auch in einem neuen Tab zurück, so lässt sich nicht neu würfeln.
    Gilt pro Gerät und Browser. */
 const todayKey = () => { const d = new Date(); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); };
 function loadDay() {
-  const day = { d: todayKey(), sent: false, msg: "", draft: null };
+  const day = { d: todayKey(), sent: false, spun: false, msg: "", draft: null };
   const raw = [readJSON(localStorage, KEY.day)];
   try { const m = document.cookie.match(new RegExp("(?:^|; )" + DAY_COOKIE + "=([^;]*)")); if (m) raw.push(JSON.parse(decodeURIComponent(m[1]))); } catch (e) {}
   raw.forEach(x => {
     if (!x || typeof x !== "object" || x.d !== day.d) return;
+    if (x.spun === true) day.spun = true;
     if (x.sent === true) { day.sent = true; if (typeof x.msg === "string" && x.msg && !day.msg) day.msg = x.msg; }
     if (x.draft && typeof x.draft === "object" && !day.draft) day.draft = x.draft;
   });
@@ -524,7 +578,7 @@ function saveDay() {
   writeJSON(localStorage, KEY.day, day);
   try {
     const end = new Date(); end.setHours(24, 0, 0, 0);
-    document.cookie = DAY_COOKIE + "=" + encodeURIComponent(JSON.stringify({ d: day.d, sent: day.sent, draft: day.draft }))
+    document.cookie = DAY_COOKIE + "=" + encodeURIComponent(JSON.stringify({ d: day.d, sent: day.sent, spun: day.spun, draft: day.draft }))
       + "; expires=" + end.toUTCString() + "; path=" + (location.pathname.replace(/[^/]*$/, "") || "/") + "; SameSite=Lax";
   } catch (e) {}
 }
@@ -741,6 +795,7 @@ const BON_HTML = () =>
   +   '<span class="dn-t">🎲 Doppelt oder nichts</span>'
   +   '<span class="dn-st" id="dnst">AUS</span></button>'
   + '<p class="dnlock" id="dnlock" hidden>🔒 Nach dem Dreh ist die Bestellung gesperrt.</p>'
+  + '<button type="button" class="btn alt" id="newround" hidden>🆕 Neue Bestellung (ohne Doppelt oder nichts)</button>'
   + '<button type="button" class="btn alt again" id="again" hidden>🔁 Wie letztes Mal</button>'
   + '<div class="receipt" id="receipt"></div>'
   + '<div class="namebox"><label class="name-label" for="nm">Dein Name</label>'
@@ -888,7 +943,6 @@ function updateUI() {
 
   const closed = isClosed(), cl = $("#closed");
   cl.hidden = !closed; if (closed) cl.textContent = closedText();
-  const dl = $("#dl"); dl.hidden = !ORDER_DEADLINE || closed; dl.textContent = "⏰ Bestellungen bis " + ORDER_DEADLINE + " Uhr";
 
   /* Doppelt oder nichts: Schalter, Slot, Hauptknopf */
   const dn = $("#dn");
@@ -896,7 +950,8 @@ function updateUI() {
   dn.disabled = locked || spinning;
   $("#dnst").textContent = draft.dn ? "AN ✓" : "AUS";
   const lock = $("#dnlock"); lock.hidden = !locked;
-  lock.textContent = done ? "✅ Heute schon bestellt – pro Tag ist nur eine Bestellung möglich." : "🔒 Nach dem Dreh ist die Bestellung gesperrt.";
+  lock.textContent = done ? "✅ Mit „Doppelt oder nichts“ bestellt – gedreht wird nur einmal pro Tag." : "🔒 Nach dem Dreh ist die Bestellung gesperrt.";
+  $("#newround").hidden = !done;
   $("#slotwrap").hidden = !draft.dn;
   setDisabled($("#lever"), spinning || locked);
   if (!spinning) renderSlot();
@@ -939,7 +994,7 @@ function syncDay() {
 /* Prüfung vor dem Dreh/Senden: false = abgelehnt (mit Meldung) */
 const deny = (t, c) => { setStatus(t, c); updateUI(); return false; };
 function check() {
-  if (day.sent) return deny("✅ Heute hast du schon bestellt – pro Tag ist nur eine Bestellung möglich.", "ok");
+  if (day.sent) return deny("✅ Diese Bestellung mit „Doppelt oder nichts“ ist schon abgeschickt – für eine normale Bestellung tippe auf „Neue Bestellung“.", "ok");
   if (isClosed()) return deny(closedText(), "err");
   if (!draft.name.trim()) {
     deny("Bitte zuerst deinen Namen eintragen.", "err");
@@ -966,7 +1021,8 @@ function setQty(id, delta) {
 function startSpin() {
   if (spinning || !draft.dn) return;
   adoptDay();
-  if (draft.spin || day.sent) { commit(); return; }   // heute schon gedreht oder bestellt
+  if (draft.spin || day.sent) { commit(); return; }   // dieser Dreh gilt schon
+  if (day.spun) return deny("🎰 Heute schon gedreht – „Doppelt oder nichts“ gibt es nur einmal pro Tag.", "err");
   if (!check()) return;                               // Name, Artikel, Bestellschluss
   spinning = true;
   setStatus("");
@@ -981,6 +1037,7 @@ function startSpin() {
   const finish = sp => {                              // sp = { mode, no, stamp, code }
     const reels = reelsFor(sp.mode);
     draft.spin = { mode: sp.mode, no: sp.no, reels, stamp: sp.stamp || "", code: sp.code || "" };
+    day.spun = true;
     day.draft = copyDraft(); saveDay();               // sofort gespeichert: Neuladen oder neuer Tab hilft nicht zum Neu-Würfeln
     const wait = Math.max(0, 900 - (Date.now() - t0));
     [0, 1, 2].forEach(n => setTimeout(() => {
@@ -1012,12 +1069,27 @@ function openWA(text, pre) {
   if (win) { try { win.opener = null; } catch (err) {} } else { location.href = url; }
 }
 function finishSend(text, pre) {
-  day.sent = true; day.msg = text; day.draft = copyDraft(); saveDay();
+  const withSpin = !!draft.spin;
+  if (withSpin) { day.sent = true; day.msg = text; day.draft = copyDraft(); saveDay(); }   // nur der Dreh-Stand wird gesperrt
   saveLast(draft.q);
   lastOrder = loadLast();
-  setStatus("💬 WhatsApp geöffnet – dort noch auf „Senden“ tippen!", "ok");
+  if (withSpin) setStatus("💬 WhatsApp geöffnet – dort noch auf „Senden“ tippen!", "ok");
+  else {                                                // normale Bestellung: gleich für die nächste bereit
+    draft.q = {}; draft.note = ""; draft.no = newNo();
+    const n = $("#note"); if (n) n.value = "";
+    setStatus("💬 WhatsApp geöffnet – dort noch auf „Senden“ tippen! Mit „Wie letztes Mal“ holst du den Warenkorb zurück.", "ok");
+  }
   commit();
   openWA(text, pre);
+}
+// Nach einer Bestellung mit Dreh: wieder normal bestellen (gedreht wurde heute schon)
+function newRound() {
+  if (!day.sent || spinning) return;
+  draft.q = {}; draft.note = ""; draft.dn = false; draft.spin = null; draft.no = newNo();
+  day.sent = false; day.msg = ""; day.draft = null; day.spun = true; saveDay();
+  const n = $("#note"); if (n) n.value = "";
+  setStatus("Neue Bestellung – ohne „Doppelt oder nichts“, denn gedreht wurde heute schon.", "ok");
+  commit();
 }
 // Ohne Dreh: erst unterschreiben lassen, dann WhatsApp öffnen
 async function sendSigned() {
@@ -1030,6 +1102,7 @@ async function sendSigned() {
     if (sig.mode !== "-") {                            // Server kennt schon einen Dreh zu dieser Bestellung: der gilt
       if (pre) pre.close();
       draft.dn = true; draft.spin = { mode: sig.mode, no: sig.spin, reels: reelsFor(sig.mode), stamp: sig.stamp, code: sig.code };
+      day.spun = true;
       day.draft = copyDraft(); saveDay();
       setStatus("🎲 Für diese Bestellung wurde schon gedreht – das Ergebnis gilt. Bitte noch einmal senden.", "ok");
       renderSlot(); commit(); return;
@@ -1101,6 +1174,7 @@ document.addEventListener("click", e => {
   else if (b.id === "favf") { favOnly = !favOnly; refreshFavFilter(); }
   else if (b.id === "dn") {
     if (draft.spin || spinning) return;
+    if (!draft.dn && day.spun) { setStatus("🎰 Heute schon gedreht – „Doppelt oder nichts“ gibt es nur einmal pro Tag.", "err"); updateUI(); return; }
     draft.dn = !draft.dn;
     setStatus("");
     commit();
@@ -1113,6 +1187,7 @@ document.addEventListener("click", e => {
     setStatus("Letzte Bestellung geladen.", "ok");
     commit();
   }
+  else if (b.id === "newround") newRound();
   else if (b.id === "vpaste") pasteVerify();
 });
 document.addEventListener("keydown", e => {
@@ -1192,6 +1267,9 @@ function init() {
   chipEls[0].setAttribute("aria-current", "true");
   updateUI();
   refreshFavFilter();
+  tickCountdown();
+  setInterval(tickCountdown, 1000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) tickCountdown(); });
   setInterval(() => { syncDay(); updateUI(); }, 60000);
   syncMode();
 }
