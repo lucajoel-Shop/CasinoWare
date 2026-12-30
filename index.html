@@ -1195,7 +1195,9 @@ function finishSend(text, pre) {
     setStatus("💬 WhatsApp geöffnet – dort noch auf „Senden“ tippen! Mit „Wie letztes Mal“ holst du den Warenkorb zurück.", "ok");
   }
   commit();
+  try { localStorage.setItem("azbr-count", String((+localStorage.getItem("azbr-count") || 0) + 1)); } catch (e) {}
   openWA(text, pre);
+  if (window.abschied) window.abschied();
 }
 // Nach einer Bestellung mit Dreh: wieder normal bestellen (gedreht wurde heute schon)
 function newRound() {
@@ -1509,7 +1511,7 @@ const extra={
  schnauz:c=>`<path d="M100 76q-8-4-15 6 9 1 15-3 6 4 15 3-7-10-15-6z" fill="${c}"/>`,
  bart:c=>`<path d="M76 66q3 35 24 35t24-35q-5 14-13 14-5-5-11-4-6-1-11 4-8 0-13-14z" fill="${c}"/>`};
 function diener(nr,seite){
- const [h,haar,f,x,w]=D[nr],s=haut[h],id='a'+seite;
+ const [h,haar,f,x,farbe]=D[nr],s=haut[h],id='a'+seite,w=new Date().getDay()===5?'#d4a92e':farbe;
  return `<svg class="diener ${seite}" viewBox="0 0 200 400"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="#07080a"/><stop offset=".45" stop-color="#2a2f38"/><stop offset="1" stop-color="#0a0b0e"/></linearGradient></defs>
  <g class="bein bl"><path d="M70 224h29l-3 74-4 80H74l-4-82z" fill="url(#${id})"/><path d="M84 232l-2 142" stroke="#3a3f48" fill="none"/><path d="M74 376h19l1 12q-14 8-36 5 1-9 16-17z" fill="#050506"/><path d="M66 389q8-6 18-7" stroke="#777" stroke-width="2" fill="none"/></g>
  <g class="bein br"><path d="M101 224h29l1 72-5 82h-18l-4-80z" fill="url(#${id})"/><path d="M115 232l2 142" stroke="#3a3f48" fill="none"/><path d="M108 376h19q15 8 16 17-22 3-36-5z" fill="#050506"/><path d="M118 382q10 1 17 7" stroke="#777" stroke-width="2" fill="none"/></g>
@@ -1552,6 +1554,8 @@ const a=Math.floor(Math.random()*D.length),b=(a+1+Math.floor(Math.random()*(D.le
 const o=document.createElement('div');o.className='einlass';o.setAttribute('aria-hidden','true');
 const logo='<svg class="logo" viewBox="0 0 360 310"><defs><linearGradient id="lGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6cf"/><stop offset="0.3" stop-color="#e6bd5c"/><stop offset="0.55" stop-color="#8f6a22"/><stop offset="0.75" stop-color="#f3d58a"/><stop offset="1" stop-color="#7a5618"/></linearGradient><radialGradient id="lRot" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#e8505a"/><stop offset="0.55" stop-color="#a3151f"/><stop offset="1" stop-color="#4a060c"/></radialGradient><radialGradient id="lFilz" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#246b4e"/><stop offset="1" stop-color="#06150f"/></radialGradient><linearGradient id="lTeig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="0.5" stop-color="#d98a2b"/><stop offset="1" stop-color="#8a4a12"/></linearGradient></defs><g transform="rotate(-58 180 190)"><rect x="152" y="12" width="56" height="84" rx="7" fill="#fbf7ec" stroke="#b9ad92" stroke-width="1.5"/><text x="159" y="31" style="font:700 17px Georgia,serif;fill:#111">A</text><text x="159" y="47" style="font:16px serif;fill:#111">♠︎</text></g><g transform="rotate(-38 180 190)"><rect x="152" y="12" width="56" height="84" rx="7" fill="#fbf7ec" stroke="#b9ad92" stroke-width="1.5"/><text x="159" y="31" style="font:700 17px Georgia,serif;fill:#c1121f">K</text><text x="159" y="47" style="font:16px serif;fill:#c1121f">♥︎</text></g><g transform="rotate(38 180 190)"><rect x="152" y="12" width="56" height="84" rx="7" fill="#fbf7ec" stroke="#b9ad92" stroke-width="1.5"/><text x="159" y="31" style="font:700 17px Georgia,serif;fill:#111">Q</text><text x="159" y="47" style="font:16px serif;fill:#111">♣︎</text></g><g transform="rotate(58 180 190)"><rect x="152" y="12" width="56" height="84" rx="7" fill="#fbf7ec" stroke="#b9ad92" stroke-width="1.5"/><text x="159" y="31" style="font:700 17px Georgia,serif;fill:#c1121f">J</text><text x="159" y="47" style="font:16px serif;fill:#c1121f">♦︎</text></g><ellipse cx="184" cy="127" rx="82" ry="81" fill="#000" opacity=".45"/><circle cx="180" cy="121" r="80" fill="#3d060a"/><circle cx="180" cy="118" r="80" fill="url(#lRot)"/><path d="M172 41h16l-2 16h-12z" fill="#fbf7ec" transform="rotate(22.5 180 118)"/><path d="M172 41h16l-2 16h-12z" fill="#fbf7ec" transform="rotate(67.5 180 118)"/><path d="M172 41h16l-2 16h-12z" fill="#fbf7ec" transform="rotate(112.5 180 118)"/><path d="M172 41h16l-2 16h-12z" fill="#fbf7ec" transform="rotate(157.5 180 118)"/><path d="M172 41h16l-2 16h-12z" fill="#fbf7ec" transform="rotate(202.5 180 118)"/><path d="M172 41h16l-2 16h-12z" fill="#fbf7ec" transform="rotate(247.5 180 118)"/><path d="M172 41h16l-2 16h-12z" fill="#fbf7ec" transform="rotate(292.5 180 118)"/><path d="M172 41h16l-2 16h-12z" fill="#fbf7ec" transform="rotate(337.5 180 118)"/><circle cx="180" cy="118" r="62" fill="url(#lGold)"/><circle cx="180" cy="118" r="55" fill="url(#lFilz)"/><g stroke="url(#lGold)" stroke-width="3"><path d="M180 66v9" transform="rotate(0 180 118)"/><path d="M180 66v4" transform="rotate(30 180 118)"/><path d="M180 66v4" transform="rotate(60 180 118)"/><path d="M180 66v9" transform="rotate(90 180 118)"/><path d="M180 66v4" transform="rotate(120 180 118)"/><path d="M180 66v4" transform="rotate(150 180 118)"/><path d="M180 66v9" transform="rotate(180 180 118)"/><path d="M180 66v4" transform="rotate(210 180 118)"/><path d="M180 66v4" transform="rotate(240 180 118)"/><path d="M180 66v9" transform="rotate(270 180 118)"/><path d="M180 66v4" transform="rotate(300 180 118)"/><path d="M180 66v4" transform="rotate(330 180 118)"/></g><g stroke-linecap="round"><path d="M180 118L154 100M180 118L216 92" stroke="#000" stroke-opacity=".4" stroke-width="6" transform="translate(2 3)"/><path d="M180 118L154 100M180 118L216 92" stroke="url(#lGold)" stroke-width="6"/></g><circle cx="180" cy="118" r="7" fill="url(#lGold)" stroke="#5a3d0c"/><g fill="url(#lTeig)" stroke="#7a3f0a" stroke-width="1.6"><ellipse cx="155" cy="153" rx="11" ry="7.5" transform="rotate(-38 155 153)"/><ellipse cx="205" cy="153" rx="11" ry="7.5" transform="rotate(38 205 153)"/><ellipse cx="165" cy="147" rx="11" ry="13" transform="rotate(-30 165 147)"/><ellipse cx="195" cy="147" rx="11" ry="13" transform="rotate(30 195 147)"/><ellipse cx="180" cy="144" rx="13" ry="16" transform="rotate(0 180 144)"/></g><g fill="none" stroke="#ffe3a3" stroke-width="2.2" stroke-linecap="round" opacity=".75"><path d="M174 134q6-4 12 0M160 140q3-4 8-4M192 136q5 0 8 4"/></g><path d="M129 98Q146 60 196 65Q160 74 140 110Z" fill="#fff" opacity=".16"/><path d="M143 46l-8-37 25 19 20-27 20 27 25-19-8 37z" fill="url(#lGold)" stroke="#5a3d0c" stroke-width="1.5"/><rect x="142" y="44" width="76" height="9" rx="3" fill="url(#lGold)" stroke="#5a3d0c"/><g fill="url(#lRot)" stroke="#fff6cf"><circle cx="135" cy="9" r="5"/><circle cx="180" cy="2" r="5"/><circle cx="225" cy="9" r="5"/><circle cx="180" cy="34" r="5"/></g><g transform="translate(72 160) rotate(-18)"><path d="M-17-17l7-8h34v34l-7 8z" fill="#6d0b12"/><path d="M-17-17l7-8h34l-7 8z" fill="#d8404a"/><rect x="-17" y="-17" width="34" height="34" rx="6" fill="url(#lRot)" stroke="#ff9aa0" stroke-opacity=".5"/><circle cx="-8" cy="-8" r="3.6" fill="#fff"/><circle cx="0" cy="0" r="3.6" fill="#fff"/><circle cx="8" cy="8" r="3.6" fill="#fff"/></g><g transform="translate(288 162) rotate(16)"><path d="M-17-17l7-8h34v34l-7 8z" fill="#6d0b12"/><path d="M-17-17l7-8h34l-7 8z" fill="#d8404a"/><rect x="-17" y="-17" width="34" height="34" rx="6" fill="url(#lRot)" stroke="#ff9aa0" stroke-opacity=".5"/><circle cx="-8" cy="-8" r="3.6" fill="#fff"/><circle cx="8" cy="-8" r="3.6" fill="#fff"/><circle cx="0" cy="0" r="3.6" fill="#fff"/><circle cx="-8" cy="8" r="3.6" fill="#fff"/><circle cx="8" cy="8" r="3.6" fill="#fff"/></g><path transform="translate(98 62) scale(0.9)" d="M0-12Q1.5-1.5 12 0Q1.5 1.5 0 12Q-1.5 1.5-12 0Q-1.5-1.5 0-12Z" fill="#fff6cf"/><path transform="translate(268 48) scale(1.1)" d="M0-12Q1.5-1.5 12 0Q1.5 1.5 0 12Q-1.5 1.5-12 0Q-1.5-1.5 0-12Z" fill="#fff6cf"/><path transform="translate(304 116) scale(0.6)" d="M0-12Q1.5-1.5 12 0Q1.5 1.5 0 12Q-1.5 1.5-12 0Q-1.5-1.5 0-12Z" fill="#fff6cf"/><path transform="translate(56 112) scale(0.7)" d="M0-12Q1.5-1.5 12 0Q1.5 1.5 0 12Q-1.5 1.5-12 0Q-1.5-1.5 0-12Z" fill="#fff6cf"/><rect x="24" y="200" width="312" height="108" rx="16" fill="#0a0c0c" opacity=".92" stroke="url(#lGold)" stroke-width="4"/><rect x="32" y="208" width="296" height="92" rx="11" fill="none" stroke="#9e1b24" stroke-width="2"/><g text-anchor="middle"><text x="182" y="244" class="lg1" style="fill:#000;opacity:.7">Arbeitszeitbetrug</text><text x="180" y="241" class="lg1">Arbeitszeitbetrug</text><text x="183" y="297" class="lg2" style="fill:#5a0a10">ROYAL</text><text x="180" y="293" class="lg2" style="fill:url(#lGold)">ROYAL</text></g></svg>';
 o.innerHTML='<div class="fluegel l">'+logo+'</div><div class="fluegel r">'+logo+'</div>'+diener(a,'l')+diener(b,'r')+profil(a,'l')+profil(b,'r');
+let zahl=0; try{zahl=+localStorage.getItem('azbr-count')||0}catch(e){}
+if(zahl>=5){o.classList.add('vip');o.querySelectorAll('.fluegel').forEach(t=>t.insertAdjacentHTML('beforeend','<strong>✦ VIP ✦</strong>'))}
 document.body.append(o);
 [['l',95],['r',-95]].forEach(([n,w])=>o.querySelector('.fluegel.'+n).animate([{transform:'rotateY(0)'},{transform:`rotateY(${w}deg)`}],{duration:1700,delay:1200,easing:'ease-in-out',fill:'forwards'}));
 /* nach vorn verbeugen, zur Seite drehen, vorwärts hinausgehen */
@@ -1608,6 +1612,41 @@ document.addEventListener('click',e=>{
     clearTimeout(timer);timer=setTimeout(()=>{box.remove();box=null},2600);
   },450);            // warten, bis die Leiste eingefahren ist
 },true);
+})();
+</script>
+<style>
+.einlass.vip .fluegel{background:linear-gradient(115deg,rgba(255,226,140,.55),rgba(160,115,30,.5) 35%,rgba(255,238,180,.6) 48%,rgba(120,85,20,.55) 72%);border-color:#ffe39a;box-shadow:inset 0 0 0 3px #8a6418,inset 0 0 60px #ffd96a99}
+.fluegel strong{position:absolute;top:31%;left:0;right:0;text-align:center;font:700 24px/1 var(--disp);letter-spacing:6px;color:#fff3c4;text-shadow:0 2px 8px #000}
+.tschuess{position:fixed;inset:0;z-index:190;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 16px 14vh;background:rgba(0,0,0,.72);cursor:pointer;perspective:600px}
+.tschuess .diener{position:static;width:170px;height:300px;transform-origin:50% 100%}
+.tschuess p{margin:0 0 14px;max-width:320px;padding:13px 16px;background:#f3ecdc;color:#17110a;border:2px solid #c9a45c;border-radius:16px;text-align:center;font:700 17px/1.4 var(--serif);text-shadow:none}
+.tschuess small{display:block;margin-top:6px;font-weight:400}
+</style>
+<script>
+(()=>{
+const gruss=()=>{const d=new Date(),h=d.getHours();
+  return d.getDay()===5?'Ein wunderbares Wochenende!':h<11?'Einen erfolgreichen Morgen!':h<17?'Bis zur nächsten Pause!':'Einen angenehmen Abend!'};
+function zeigen(){
+  if(!window.dienerBild||document.querySelector('.tschuess'))return;
+  const o=document.createElement('div');o.className='tschuess';o.setAttribute('role','status');
+  o.innerHTML='<p>Vielen Dank für Ihre Bestellung. '+gruss()+'<small>Bitte in WhatsApp noch auf „Senden“ tippen.</small></p>'+window.dienerBild();
+  const f=o.querySelector('svg');f.setAttribute('viewBox','38 10 124 219');
+  document.body.append(o);
+  f.animate([{transform:'rotateX(0)'},{transform:'rotateX(-42deg)',offset:.4},{transform:'rotateX(-42deg)',offset:.65},{transform:'rotateX(0)'}],{duration:1800,delay:500,easing:'ease-in-out'});
+  const weg=setTimeout(()=>o.remove(),5000);o.onclick=()=>{clearTimeout(weg);o.remove()};
+}
+/* WhatsApp liegt oft davor: erst zeigen, wenn die Seite wieder sichtbar ist */
+window.abschied=()=>setTimeout(()=>{
+  if(!document.hidden)return zeigen();
+  document.addEventListener('visibilitychange',function v(){if(!document.hidden){document.removeEventListener('visibilitychange',v);zeigen()}});
+},900);
+/* Morgens hat der Lob-Diener einen Kaffee dabei */
+if(new Date().getHours()<10){
+  new MutationObserver(()=>{
+    const f=document.querySelector('.lob svg');
+    if(f&&!f.querySelector('.kaffee'))f.insertAdjacentHTML('beforeend','<g class="kaffee"><ellipse cx="128" cy="172" rx="30" ry="6" fill="#c9ccd4"/><path d="M114 146h26l-3 24h-20z" fill="#fff" stroke="#82828e"/><path d="M140 151q11 2 0 13" fill="none" stroke="#fff" stroke-width="4"/><path d="M116 149h22" stroke="#5a3318" stroke-width="4"/><path d="M122 140q-6-7 0-14M132 140q6-7 0-14" fill="none" stroke="#fff" stroke-width="2.5" opacity=".7"/></g>');
+  }).observe(document.body,{childList:true});
+}
 })();
 </script>
 </body>
